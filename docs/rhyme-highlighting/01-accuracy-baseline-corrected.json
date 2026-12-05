@@ -1,0 +1,3777 @@
+{
+  "reportVersion": "2.0.0",
+  "corpusVersion": "2.0.0",
+  "generatedAt": "2026-12-04T04:11:31.922Z",
+  "commitSha": "fae358e95a971c04e7373554acaea97e465b9b6e",
+  "nodeVersion": "v22.23.5",
+  "methodology": {
+    "positiveTiers": [
+      "perfect",
+      "near",
+      "slant"
+    ],
+    "zeroDenominators": "Ratios with zero denominators are reported as 0; denominators are included.",
+    "unknownHandling": "Unknown dictionary entries and missing pronunciation indexes are not classifier rejections. Positive expected cases with unavailable pronunciation count as end-to-end false negatives; negative expected cases with unavailable pronunciation are reported separately and excluded from confusion counts.",
+    "exactTier": "Reported separately from binary detection; approximate/near/slant does not count as an exact perfect match.",
+    "suggestionNormalization": "Uses production normalizeToken before local dictionary lookup, matching queryRhymes.ts.",
+    "highlightNormalization": "Uses production getPronunciation and its own normalization path, which differs from suggestion normalization.",
+    "display": "Local query membership uses a Number.MAX_SAFE_INTEGER result limit but remains subject to production candidate-generation guardrails. UI truncation, provider merge, rendering, and overlay geometry are not measured."
+  },
+  "corpusCounts": {
+    "total": 85,
+    "scenarios": 10,
+    "scorable": 58,
+    "ambiguous": 11,
+    "unsupported": 16,
+    "invalidInput": 1
+  },
+  "engines": {
+    "highlighting": {
+      "fixtureCounts": {
+        "total": 85,
+        "eligible": 85,
+        "scorable": 58,
+        "ambiguous": 11,
+        "unsupported": 16
+      },
+      "classifierConditionalOnPronunciation": {
+        "scorableAndClassified": 57,
+        "confusion": {
+          "tp": 33,
+          "fp": 8,
+          "fn": 13,
+          "tn": 3,
+          "precision": 0.8048780487804879,
+          "recall": 0.717391304347826,
+          "f1": 0.7586206896551724,
+          "accuracy": 0.631578947368421,
+          "denominator": 57
+        },
+        "exactTierByExpectedQuality": {
+          "perfect": {
+            "evaluated": 37,
+            "exactMatches": 32,
+            "accuracy": 0.8648648648648649
+          },
+          "near": {
+            "evaluated": 4,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "slant": {
+            "evaluated": 5,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "none": {
+            "evaluated": 11,
+            "exactMatches": 3,
+            "accuracy": 0.2727272727272727
+          }
+        }
+      },
+      "endToEndDetection": {
+        "confusion": {
+          "tp": 33,
+          "fp": 8,
+          "fn": 13,
+          "tn": 3,
+          "precision": 0.8048780487804879,
+          "recall": 0.717391304347826,
+          "f1": 0.7586206896551724,
+          "accuracy": 0.631578947368421,
+          "denominator": 57
+        },
+        "unknownStatusCounts": {
+          "invalid-input": 1
+        },
+        "positiveExpectedWithUnavailablePronunciation": 0,
+        "negativeExpectedWithUnavailablePronunciation": 1,
+        "negativeUnavailableExcludedFromConfusion": true,
+        "note": "Measures decoration family formation with internal rhymes and stopwords enabled; user settings and browser overlay geometry are not measured."
+      },
+      "dictionaryCoverage": {
+        "uniqueNormalizedWords": null,
+        "uniqueWordsFound": null,
+        "uniqueWordCoverage": null,
+        "wordOccurrences": 115,
+        "wordOccurrencesFound": null,
+        "wordOccurrenceCoverage": null,
+        "note": "Highlighting has no complete word dictionary; source coverage is reported instead."
+      },
+      "pronunciationSources": {
+        "occurrenceCounts": {
+          "cmu": 22,
+          "heuristic": 85,
+          "override": 8
+        },
+        "totalOccurrences": 115,
+        "heuristicFallbackOccurrences": 85,
+        "heuristicFallbackFrequency": 0.7391304347826086
+      }
+    },
+    "suggestionClassifier": {
+      "fixtureCounts": {
+        "total": 85,
+        "eligible": 85,
+        "scorable": 58,
+        "ambiguous": 11,
+        "unsupported": 16
+      },
+      "classifierConditionalOnPronunciation": {
+        "scorableAndClassified": 53,
+        "confusion": {
+          "tp": 41,
+          "fp": 5,
+          "fn": 1,
+          "tn": 6,
+          "precision": 0.8913043478260869,
+          "recall": 0.9761904761904762,
+          "f1": 0.9318181818181818,
+          "accuracy": 0.8867924528301887,
+          "denominator": 53
+        },
+        "exactTierByExpectedQuality": {
+          "perfect": {
+            "evaluated": 34,
+            "exactMatches": 31,
+            "accuracy": 0.9117647058823529
+          },
+          "near": {
+            "evaluated": 4,
+            "exactMatches": 3,
+            "accuracy": 0.75
+          },
+          "slant": {
+            "evaluated": 4,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "none": {
+            "evaluated": 11,
+            "exactMatches": 6,
+            "accuracy": 0.5454545454545454
+          }
+        }
+      },
+      "endToEndDetection": {
+        "confusion": {
+          "tp": 39,
+          "fp": 3,
+          "fn": 5,
+          "tn": 8,
+          "precision": 0.9285714285714286,
+          "recall": 0.8863636363636364,
+          "f1": 0.9069767441860465,
+          "accuracy": 0.8545454545454545,
+          "denominator": 55
+        },
+        "unknownStatusCounts": {
+          "unknown-target": 1,
+          "unknown-both": 2,
+          "unknown-candidate": 1,
+          "invalid-input": 1
+        },
+        "positiveExpectedWithUnavailablePronunciation": 4,
+        "negativeExpectedWithUnavailablePronunciation": 1,
+        "negativeUnavailableExcludedFromConfusion": true,
+        "excludedFromQueryByReason": {
+          "self-candidate": 1,
+          "trivial-inflection": 1
+        },
+        "note": "Measures the local query through lexical filters with a Number.MAX_SAFE_INTEGER result limit; production candidate-generation guardrails still apply, before UI truncation/rendering."
+      },
+      "dictionaryCoverage": {
+        "uniqueNormalizedWords": 89,
+        "uniqueWordsFound": 84,
+        "uniqueWordCoverage": 0.9438202247191011,
+        "wordOccurrences": 115,
+        "wordOccurrencesFound": 109,
+        "wordOccurrenceCoverage": 0.9478260869565217,
+        "note": "Found means the normalized token is present in the generated rhyme DB word list, not that it has usable pronunciation indexes."
+      },
+      "classificationAgreement": {
+        "compared": 53,
+        "count": 34,
+        "rate": 0.6415094339622641,
+        "note": "Binary classifier agreement only; ranking, truncation, and final UI display are not measured."
+      }
+    }
+  },
+  "agreement": {
+    "evaluatedPairs": 53,
+    "binaryMatches": 34,
+    "rate": 0.6415094339622641
+  },
+  "fixtures": [
+    {
+      "id": "A-cat-bat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "bat"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "bat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-night-light",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "night",
+          "light"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night",
+          "light"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-test-rest",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "test",
+          "rest"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "est",
+          "est"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "test",
+          "rest"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-moon-soon",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "soon"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "UW-N"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "soon"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-glow-snow",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "glow",
+          "snow"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "OW",
+          "OW"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "glow",
+          "snow"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-stone-phone",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "stone",
+          "phone"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "OW-N",
+          "OW-N"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "stone",
+          "phone"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-keep-deep",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "keep",
+          "deep"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "IY-P",
+          "IY-P"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "keep",
+          "deep"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-through-blue",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "through",
+          "blue"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ough",
+          "u"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "through",
+          "blue"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-rain-reign",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rain",
+          "reign"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ain",
+          "eign"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "rain",
+          "reign"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-write-right",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "write",
+          "right"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "it",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "write",
+          "right"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-time-fine",
+      "category": "near",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "fine"
+        ],
+        "source": [
+          "heuristic",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "AY-NASAL"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "fine"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-brain-flame",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "brain",
+          "flame"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ain",
+          "am"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "brain",
+          "flame"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-moon-room",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "room"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "oom"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "room"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-heart-dark",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "heart",
+          "dark"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "eart",
+          "ark"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "heart",
+          "dark"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-back-bag",
+      "category": "near",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "back",
+          "bag"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ack",
+          "AE-G"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "back",
+          "bag"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-pocket-profit",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "pocket",
+          "profit"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "et",
+          "it"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "pocket",
+          "profit"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-pocket-market",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "pocket",
+          "market"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "et",
+          "et"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "pocket",
+          "market"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-office-honest",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "office",
+          "honest"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ic",
+          "est"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "office",
+          "honest"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-motion-ocean",
+      "category": "multisyllabic",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "motion",
+          "ocean"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ean"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "motion",
+          "ocean"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-nation-station",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "nation",
+          "station"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "nation",
+          "station"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-creation-relation",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "creation",
+          "relation"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "creation",
+          "relation"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-emotion-devotion",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "emotion",
+          "devotion"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "emotion",
+          "devotion"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-connection-reflection",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "connection",
+          "reflection"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "connection",
+          "reflection"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-rejection-protection",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rejection",
+          "protection"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "rejection",
+          "protection"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-illusion-confusion",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "illusion",
+          "confusion"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "illusion",
+          "confusion"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-dedication-medication",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "dedication",
+          "medication"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ion",
+          "ion"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "dedication",
+          "medication"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-nightmare-night-air",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "nightmare",
+          "nightair"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ar",
+          "air"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "nightmare",
+          "nightair"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-mistake-missed-take",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "mistake",
+          "missedtake"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ak",
+          "ak"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "mistake",
+          "missedtake"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-inside-in-stride",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "inside",
+          "instride"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "id",
+          "id"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "inside",
+          "instride"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-heartbreak-heartache",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "heartbreak",
+          "heartache"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "eak",
+          "ach"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "heartbreak",
+          "heartache"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-love-move",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "love",
+          "move"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ov",
+          "ov"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "love",
+          "move"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-cough-though",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cough",
+          "though"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ough",
+          "ough"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cough",
+          "though"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-rough-through",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rough",
+          "through"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ough",
+          "ough"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "rough",
+          "through"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-good-food",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "good",
+          "food"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ood",
+          "ood"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "good",
+          "food"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-paid-said",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "paid",
+          "said"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "aid",
+          "aid"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "paid",
+          "said"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-blood-flood",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "flood"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ood",
+          "ood"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "flood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-blood-mood",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ood",
+          "ood"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-height-weight",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "height",
+          "weight"
+        ],
+        "source": [
+          "override",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "height",
+          "weight"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-happy-dry",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "happy",
+          "dry"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "appy",
+          "AY"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "happy",
+          "dry"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-city-fly",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "city",
+          "fly"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ity",
+          "AY"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "city",
+          "fly"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-pint-mint",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "int",
+          "int"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-curly-night-possesive",
+      "category": "normalization",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Standard possessive suffix is pronounced /s/: nights /naɪts/ versus night /naɪt/. This does not assume apostrophe stripping preserves the spoken form.",
+      "highlight": {
+        "normalized": [
+          "night",
+          "night"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night’s",
+          "night"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-punctuation-case",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "height",
+          "light"
+        ],
+        "source": [
+          "override",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "height",
+          "light"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-curly-contraction",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "yall",
+          "yall"
+        ],
+        "source": [
+          "override",
+          "override"
+        ],
+        "rhymeKeys": [
+          "AO-L",
+          "AO-L"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "y’all",
+          "yall"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-goin-elision",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "goin'",
+          "going"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "oin'",
+          "oing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-runnin-elision",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "runnin'",
+          "running"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "ing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "runnin",
+          "running"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-wind-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "wind",
+          "twind"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ind",
+          "ind"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "wind",
+          "twind"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-read-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ead",
+          "eed"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-lead-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "lead",
+          "need"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ead",
+          "eed"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "lead",
+          "need"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-live-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "iv",
+          "iv"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-cat-hat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "hat"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "hat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-hat-bat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "hat",
+          "bat"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "hat",
+          "bat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-night-sight",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "night",
+          "sight"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night",
+          "sight"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-time-rhyme",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "rhyme"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "AY-NASAL"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "rhyme"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-stone-alone",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "stone",
+          "alone"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "OW-N",
+          "OW-N"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "stone",
+          "alone"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-moon-tune",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "General American pronunciation of tune with /uː/.",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "tune"
+        ],
+        "source": [
+          "cmu",
+          "override"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "UW-N"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "tune"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-sing-ring",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "sing",
+          "ring"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ing",
+          "ing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "sing",
+          "ring"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-back-pack",
+      "category": "near",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "back",
+          "pack"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ack",
+          "ack"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "back",
+          "pack"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-light-life",
+      "category": "slant",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "light",
+          "life"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "if"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "light",
+          "life"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-time-tune",
+      "category": "slant",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "tune"
+        ],
+        "source": [
+          "heuristic",
+          "override"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "UW-N"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "tune"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-daylight-stay-bright",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "daylight",
+          "stay bright"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "daylight",
+          "stay bright"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-last-chance-fast-dance",
+      "category": "phrase",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "last chance",
+          "fast dance"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "anc",
+          "anc"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "last chance",
+          "fast dance"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-cold-nights-old-lights",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "cold nights",
+          "old lights"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ights",
+          "ights"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cold nights",
+          "old lights"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-deep-sleep-secrets-keep",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "deep sleep",
+          "secrets i keep"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "IY-P",
+          "IY-P"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "deep sleep",
+          "secrets i keep"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-mistake-missed-take-spaces",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "mistake",
+          "missed take"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ak",
+          "ak"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "mistake",
+          "missed take"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-blood-mood-spelling",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ood",
+          "ood"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-pint-mint",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "General American pronunciation of pint with /aɪ/.",
+      "highlight": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "int",
+          "int"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-cough-off",
+      "category": "false-positive",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cough",
+          "off"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ough",
+          "off"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "cough",
+          "off"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-night-ascii-possessive",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Both are pronounced /naɪts/; this is a spelling/normalization equality case, not a possessive-to-base-word equivalence.",
+      "highlight": {
+        "normalized": [
+          "night",
+          "nights"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "ights"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "night's",
+          "nights"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-yall-ascii-curly",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Both use the same colloquial pronunciation.",
+      "highlight": {
+        "normalized": [
+          "yall",
+          "yall"
+        ],
+        "source": [
+          "override",
+          "override"
+        ],
+        "rhymeKeys": [
+          "AO-L",
+          "AO-L"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "y'all",
+          "y’all"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-its-contraction-homophone",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "its",
+          "its"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "IH-T-S",
+          "IH-T-S"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "it's",
+          "its"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "self-candidate",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cant-contraction",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Same pronunciation in the specified dialect; meaning differs.",
+      "highlight": {
+        "normalized": [
+          "can't",
+          "cant"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "an't",
+          "ant"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "can't",
+          "cant"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cats-bats-plural",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cats",
+          "bats"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ats",
+          "ats"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cats",
+          "bats"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cat-cats-suffix",
+      "category": "normalization",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "cats"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "ats"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "cats"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "trivial-inflection",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-hyphenated-compound",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Phrase segmentation and stress vary; exploratory only.",
+      "highlight": {
+        "normalized": [
+          "mother-in-law",
+          "another in law"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "aw",
+          "aw"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "mother-in-law",
+          "another in law"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-goin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "goin'",
+          "going"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "oin'",
+          "oing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-runnin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "runnin'",
+          "running"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "ing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "runnin",
+          "running"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-feelin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "feelin'",
+          "feeling"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "ing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "feelin",
+          "feeling"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-lovin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "lovin'",
+          "loving"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "ing"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "lovin",
+          "loving"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-unknown-invented",
+      "category": "unknown",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Invented-word diagnostic assumes both are pronounced /ɔrp/ with differing onsets.",
+      "highlight": {
+        "normalized": [
+          "florp",
+          "glorp"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "orp",
+          "orp"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "florp",
+          "glorp"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-invalid-empty",
+      "category": "invalid",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "",
+          "cat"
+        ],
+        "source": [
+          "heuristic",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "",
+          "AE-T"
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "target"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "",
+          "cat"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-wind-long-short",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "wind may be /wɪnd/ or /waɪnd/ depending on syntax.",
+      "highlight": {
+        "normalized": [
+          "wind",
+          "pinned"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ind",
+          "ed"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "wind",
+          "pinned"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-read-present-past",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "Past-tense read rhymes with reed; present-tense read does not.",
+      "highlight": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ead",
+          "eed"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-lead-metal-verb",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "Lead as a metal rhymes with red; lead as a verb does not.",
+      "highlight": {
+        "normalized": [
+          "lead",
+          "red"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "ead",
+          "ed"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "lead",
+          "red"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-live-verb-adjective",
+      "category": "ambiguous",
+      "expectedRelationship": "near",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "live may be /lɪv/ or /laɪv/ depending on part of speech.",
+      "highlight": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "iv",
+          "iv"
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    }
+  ]
+}
