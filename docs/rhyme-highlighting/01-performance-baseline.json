@@ -1,0 +1,185 @@
+{
+  "measuredAt": "2026-12-04T03:32:56.429Z",
+  "commitSha": "fae358e95a971c04e7373554acaea97e465b9b6e",
+  "runtime": {
+    "nodeVersion": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor           "
+  },
+  "iterations": 30,
+  "warmups": 5,
+  "note": "Synthetic in-process timings only; excludes browser rendering, layout, input latency, and network loading.",
+  "documents": [
+    {
+      "size": 100,
+      "vocabularyType": "repeated",
+      "tokenization": {
+        "medianMs": 0.007999999999981355,
+        "p95Ms": 0.022500000000007958
+      },
+      "pronunciation": {
+        "medianMs": 0.03269999999997708,
+        "p95Ms": 0.09820000000001983
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.10609999999999786,
+        "p95Ms": 0.37119999999998754
+      },
+      "textLength": 479
+    },
+    {
+      "size": 100,
+      "vocabularyType": "diverse",
+      "tokenization": {
+        "medianMs": 0.004199999999997317,
+        "p95Ms": 0.024900000000002365
+      },
+      "pronunciation": {
+        "medianMs": 0.04009999999999536,
+        "p95Ms": 0.11839999999997985
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.08680000000001087,
+        "p95Ms": 0.16660000000001673
+      },
+      "textLength": 735
+    },
+    {
+      "size": 500,
+      "vocabularyType": "repeated",
+      "tokenization": {
+        "medianMs": 0.01840000000001396,
+        "p95Ms": 0.07900000000000773
+      },
+      "pronunciation": {
+        "medianMs": 0.11430000000001428,
+        "p95Ms": 0.2224999999999966
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.39500000000001023,
+        "p95Ms": 0.7476999999999805
+      },
+      "textLength": 2399
+    },
+    {
+      "size": 500,
+      "vocabularyType": "diverse",
+      "tokenization": {
+        "medianMs": 0.020600000000001728,
+        "p95Ms": 0.06719999999995707
+      },
+      "pronunciation": {
+        "medianMs": 0.09050000000002001,
+        "p95Ms": 0.17730000000000246
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.40269999999998163,
+        "p95Ms": 0.5177999999999656
+      },
+      "textLength": 3685
+    },
+    {
+      "size": 1000,
+      "vocabularyType": "repeated",
+      "tokenization": {
+        "medianMs": 0.028599999999983083,
+        "p95Ms": 0.13769999999999527
+      },
+      "pronunciation": {
+        "medianMs": 0.16689999999999827,
+        "p95Ms": 0.21019999999998618
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.7340000000000373,
+        "p95Ms": 0.9983000000000288
+      },
+      "textLength": 4799
+    },
+    {
+      "size": 1000,
+      "vocabularyType": "diverse",
+      "tokenization": {
+        "medianMs": 0.03100000000000591,
+        "p95Ms": 0.11650000000003047
+      },
+      "pronunciation": {
+        "medianMs": 0.2785000000000082,
+        "p95Ms": 0.5516999999999825
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 0.839999999999975,
+        "p95Ms": 1.247600000000034
+      },
+      "textLength": 7378
+    },
+    {
+      "size": 5000,
+      "vocabularyType": "repeated",
+      "tokenization": {
+        "medianMs": 0.1893999999999778,
+        "p95Ms": 0.31620000000003756
+      },
+      "pronunciation": {
+        "medianMs": 0.8672000000000253,
+        "p95Ms": 1.2224999999999682
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 3.7911999999999466,
+        "p95Ms": 4.609499999999969
+      },
+      "textLength": 23999
+    },
+    {
+      "size": 5000,
+      "vocabularyType": "diverse",
+      "tokenization": {
+        "medianMs": 0.14879999999993743,
+        "p95Ms": 0.3270999999999731
+      },
+      "pronunciation": {
+        "medianMs": 0.8550999999999931,
+        "p95Ms": 0.9385999999999513
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 3.7982000000000653,
+        "p95Ms": 4.456199999999967
+      },
+      "textLength": 36878
+    },
+    {
+      "size": 10000,
+      "vocabularyType": "repeated",
+      "tokenization": {
+        "medianMs": 0.2724000000000615,
+        "p95Ms": 0.37810000000001764
+      },
+      "pronunciation": {
+        "medianMs": 1.6345000000000027,
+        "p95Ms": 1.7946000000000595
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 7.391999999999939,
+        "p95Ms": 8.34069999999997
+      },
+      "textLength": 47999
+    },
+    {
+      "size": 10000,
+      "vocabularyType": "diverse",
+      "tokenization": {
+        "medianMs": 0.32339999999999236,
+        "p95Ms": 0.7292999999999665
+      },
+      "pronunciation": {
+        "medianMs": 1.7330999999999221,
+        "p95Ms": 1.9725000000000819
+      },
+      "familyGroupingAndDecorations": {
+        "medianMs": 7.78469999999993,
+        "p95Ms": 8.411399999999958
+      },
+      "textLength": 73749
+    }
+  ]
+}

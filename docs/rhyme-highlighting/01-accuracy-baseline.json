@@ -1,0 +1,684 @@
+{
+  "corpusVersion": "1.0.0",
+  "policy": "Binary rhyme evaluation counts perfect, near, and slant as positive except for the explicitly ambiguous or unsupported cases. Pair outcomes are independently constructed; no current implementation output is used as expected ground truth.",
+  "measuredAt": "2026-12-04T03:32:56.516Z",
+  "commitSha": "fae358e95a971c04e7373554acaea97e465b9b6e",
+  "nodeVersion": "v24.22.3",
+  "totalFixtures": 50,
+  "scorableFixtures": 37,
+  "ambiguityCounts": {
+    "ambiguous": 7,
+    "unsupported": 6
+  },
+  "binaryNote": "Counts are reported separately for highlighting and suggestion-DB classification. Ambiguous and unsupported fixtures are excluded from denominators.",
+  "highlightingAndSuggestion": {
+    "highlight": {
+      "rawConfusionCounts": {
+        "tp": 20,
+        "fp": 7,
+        "fn": 8,
+        "tn": 2
+      },
+      "precision": 0.7407407407407407,
+      "recall": 0.7142857142857143,
+      "f1": 0.7272727272727273
+    },
+    "suggestionDb": {
+      "rawConfusionCounts": {
+        "tp": 25,
+        "fp": 5,
+        "fn": 3,
+        "tn": 4
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.8928571428571429,
+      "f1": 0.8620689655172413
+    }
+  },
+  "results": [
+    {
+      "id": "A-cat-bat",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AE-T",
+        "AE-T"
+      ],
+      "highlightSources": [
+        "cmu",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-night-light",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AY-T",
+        "AY-T"
+      ],
+      "highlightSources": [
+        "cmu",
+        "cmu"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-test-rest",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "est",
+        "est"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-moon-soon",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "UW-N",
+        "UW-N"
+      ],
+      "highlightSources": [
+        "cmu",
+        "cmu"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-glow-snow",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "OW",
+        "OW"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-stone-phone",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "OW-N",
+        "OW-N"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-keep-deep",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "IY-P",
+        "IY-P"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-through-blue",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ough",
+        "u"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-rain-reign",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ain",
+        "eign"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "A-write-right",
+      "status": "scored",
+      "category": "perfect",
+      "expected": "perfect",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "it",
+        "AY-T"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "B-time-fine",
+      "status": "scored",
+      "category": "near",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AY-NASAL",
+        "AY-NASAL"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "cmu"
+      ],
+      "suggestionDbQuality": "near"
+    },
+    {
+      "id": "B-brain-flame",
+      "status": "scored",
+      "category": "near",
+      "expected": "near",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ain",
+        "am"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "near"
+    },
+    {
+      "id": "B-moon-room",
+      "status": "scored",
+      "category": "near",
+      "expected": "near",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "UW-N",
+        "oom"
+      ],
+      "highlightSources": [
+        "cmu",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "near"
+    },
+    {
+      "id": "B-heart-dark",
+      "status": "scored",
+      "category": "near",
+      "expected": "near",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "eart",
+        "ark"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "near"
+    },
+    {
+      "id": "B-back-bag",
+      "status": "scored",
+      "category": "near",
+      "expected": "slant",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ack",
+        "AE-G"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "near"
+    },
+    {
+      "id": "B-pocket-profit",
+      "status": "ambiguous"
+    },
+    {
+      "id": "B-pocket-market",
+      "status": "ambiguous"
+    },
+    {
+      "id": "B-office-honest",
+      "status": "ambiguous"
+    },
+    {
+      "id": "C-motion-ocean",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "near",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ion",
+        "ean"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-nation-station",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-creation-relation",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-emotion-devotion",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-connection-reflection",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-rejection-protection",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-illusion-confusion",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "C-dedication-medication",
+      "status": "scored",
+      "category": "multisyllabic",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ion",
+        "ion"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "D-nightmare-night-air",
+      "status": "unsupported"
+    },
+    {
+      "id": "D-mistake-missed-take",
+      "status": "unsupported"
+    },
+    {
+      "id": "D-inside-in-stride",
+      "status": "unsupported"
+    },
+    {
+      "id": "D-heartbreak-heartache",
+      "status": "unsupported"
+    },
+    {
+      "id": "E-love-move",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ov",
+        "ov"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "E-cough-though",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ough",
+        "ough"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "E-rough-through",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ough",
+        "ough"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "E-good-food",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ood",
+        "ood"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "E-paid-said",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "aid",
+        "aid"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "E-blood-flood",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ood",
+        "ood"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "perfect"
+    },
+    {
+      "id": "E-blood-mood",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "ood",
+        "ood"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "E-height-weight",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AY-T",
+        "AY-T"
+      ],
+      "highlightSources": [
+        "override",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "E-happy-dry",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "appy",
+        "AY"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "E-city-fly",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "none",
+      "highlightMatch": false,
+      "highlightKeys": [
+        "ity",
+        "AY"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "E-pint-mint",
+      "status": "scored",
+      "category": "false-positive",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "int",
+        "int"
+      ],
+      "highlightSources": [
+        "heuristic",
+        "heuristic"
+      ],
+      "suggestionDbQuality": "slant"
+    },
+    {
+      "id": "F-curly-night-possesive",
+      "status": "scored",
+      "category": "normalization",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AY-T",
+        "AY-T"
+      ],
+      "highlightSources": [
+        "cmu",
+        "cmu"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "F-punctuation-case",
+      "status": "scored",
+      "category": "normalization",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AY-T",
+        "AY-T"
+      ],
+      "highlightSources": [
+        "override",
+        "override"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "F-curly-contraction",
+      "status": "scored",
+      "category": "normalization",
+      "expected": "perfect",
+      "highlightMatch": true,
+      "highlightKeys": [
+        "AO-L",
+        "AO-L"
+      ],
+      "highlightSources": [
+        "override",
+        "override"
+      ],
+      "suggestionDbQuality": null
+    },
+    {
+      "id": "F-goin-elision",
+      "status": "unsupported"
+    },
+    {
+      "id": "F-runnin-elision",
+      "status": "unsupported"
+    },
+    {
+      "id": "F-wind-ambiguous",
+      "status": "ambiguous"
+    },
+    {
+      "id": "F-read-ambiguous",
+      "status": "ambiguous"
+    },
+    {
+      "id": "F-lead-ambiguous",
+      "status": "ambiguous"
+    },
+    {
+      "id": "F-live-ambiguous",
+      "status": "ambiguous"
+    }
+  ]
+}

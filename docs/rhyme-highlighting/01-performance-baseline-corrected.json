@@ -1,0 +1,381 @@
+{
+  "reportVersion": "2.0.0",
+  "measuredAt": "2026-12-04T04:04:24.365Z",
+  "commitSha": "fae358e95a971c04e7373554acaea97e465b9b6e",
+  "runtime": {
+    "nodeVersion": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor           "
+  },
+  "methodology": {
+    "warmups": 5,
+    "measuredWarmIterations": 30,
+    "coldSamplesPerMetric": 1,
+    "lineIdentity": "One deterministic unique line ID and token ID per generated word.",
+    "timings": "In-process compute only; excludes child startup, browser rendering, DOM geometry, input latency, network, and dictionary asset loading.",
+    "coldAndWarm": "Cold pronunciation and first full decoration are measured in separate fresh child processes. Warm metrics use the same child after the cold operation, warmups, then 30 measured iterations."
+  },
+  "documents": [
+    {
+      "wordCount": 100,
+      "vocabularyType": "repeated",
+      "cold": {
+        "pronunciationLookupMs": 1.070399999999978,
+        "fullDecorationWithColdPronunciationCacheMs": 1.5815999999999804,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.014499999999998181,
+          "p95Ms": 0.026499999999998636
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.04079999999999018,
+          "p95Ms": 0.13769999999999527
+        },
+        "familyGrouping": {
+          "medianMs": 0.0072000000000116415,
+          "p95Ms": 0.009500000000002728
+        },
+        "decorationDataGeneration": {
+          "medianMs": 0.15909999999999513,
+          "p95Ms": 0.2740000000000009
+        }
+      },
+      "identity": {
+        "lineCount": 100,
+        "wordCount": 100,
+        "uniqueLineIds": 100,
+        "uniqueTokenIds": 100,
+        "tokenCount": 100,
+        "decorationLineCount": 100,
+        "uniqueDecorationTokenIds": 100
+      }
+    },
+    {
+      "wordCount": 100,
+      "vocabularyType": "diverse",
+      "cold": {
+        "pronunciationLookupMs": 0.9565000000000055,
+        "fullDecorationWithColdPronunciationCacheMs": 2.1456999999999766,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.016199999999997772,
+          "p95Ms": 0.025300000000015643
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.05330000000000723,
+          "p95Ms": 0.15350000000000819
+        },
+        "familyGrouping": {
+          "medianMs": 0.0075999999999964984,
+          "p95Ms": 0.016899999999992588
+        },
+        "decorationDataGeneration": {
+          "medianMs": 0.15790000000001214,
+          "p95Ms": 0.27009999999998513
+        }
+      },
+      "identity": {
+        "lineCount": 100,
+        "wordCount": 100,
+        "uniqueLineIds": 100,
+        "uniqueTokenIds": 100,
+        "tokenCount": 100,
+        "decorationLineCount": 100,
+        "uniqueDecorationTokenIds": 100
+      }
+    },
+    {
+      "wordCount": 500,
+      "vocabularyType": "repeated",
+      "cold": {
+        "pronunciationLookupMs": 1.8600999999999885,
+        "fullDecorationWithColdPronunciationCacheMs": 2.942399999999992,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.05710000000001969,
+          "p95Ms": 0.11779999999998836
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.12330000000000041,
+          "p95Ms": 0.22739999999998872
+        },
+        "familyGrouping": {
+          "medianMs": 0.03190000000000737,
+          "p95Ms": 0.048900000000003274
+        },
+        "decorationDataGeneration": {
+          "medianMs": 0.6134999999999877,
+          "p95Ms": 1.271000000000015
+        }
+      },
+      "identity": {
+        "lineCount": 500,
+        "wordCount": 500,
+        "uniqueLineIds": 500,
+        "uniqueTokenIds": 500,
+        "tokenCount": 500,
+        "decorationLineCount": 500,
+        "uniqueDecorationTokenIds": 500
+      }
+    },
+    {
+      "wordCount": 500,
+      "vocabularyType": "diverse",
+      "cold": {
+        "pronunciationLookupMs": 2.084000000000003,
+        "fullDecorationWithColdPronunciationCacheMs": 2.8633000000000095,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.07529999999999859,
+          "p95Ms": 0.21770000000000778
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.1244000000000085,
+          "p95Ms": 0.23500000000001364
+        },
+        "familyGrouping": {
+          "medianMs": 0.02949999999998454,
+          "p95Ms": 0.04630000000000223
+        },
+        "decorationDataGeneration": {
+          "medianMs": 0.5391999999999939,
+          "p95Ms": 1.0942999999999756
+        }
+      },
+      "identity": {
+        "lineCount": 500,
+        "wordCount": 500,
+        "uniqueLineIds": 500,
+        "uniqueTokenIds": 500,
+        "tokenCount": 500,
+        "decorationLineCount": 500,
+        "uniqueDecorationTokenIds": 500
+      }
+    },
+    {
+      "wordCount": 1000,
+      "vocabularyType": "repeated",
+      "cold": {
+        "pronunciationLookupMs": 1.3689999999999998,
+        "fullDecorationWithColdPronunciationCacheMs": 4.578400000000016,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.05310000000000059,
+          "p95Ms": 0.21119999999999095
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.2038000000000011,
+          "p95Ms": 0.3009000000000128
+        },
+        "familyGrouping": {
+          "medianMs": 0.038100000000014234,
+          "p95Ms": 0.08030000000002246
+        },
+        "decorationDataGeneration": {
+          "medianMs": 1.0752999999999986,
+          "p95Ms": 1.7946000000000026
+        }
+      },
+      "identity": {
+        "lineCount": 1000,
+        "wordCount": 1000,
+        "uniqueLineIds": 1000,
+        "uniqueTokenIds": 1000,
+        "tokenCount": 1000,
+        "decorationLineCount": 1000,
+        "uniqueDecorationTokenIds": 1000
+      }
+    },
+    {
+      "wordCount": 1000,
+      "vocabularyType": "diverse",
+      "cold": {
+        "pronunciationLookupMs": 1.3481999999999914,
+        "fullDecorationWithColdPronunciationCacheMs": 4.153599999999983,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.06029999999998381,
+          "p95Ms": 0.14280000000002246
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.14699999999999136,
+          "p95Ms": 0.27760000000000673
+        },
+        "familyGrouping": {
+          "medianMs": 0.03880000000000905,
+          "p95Ms": 0.08660000000000423
+        },
+        "decorationDataGeneration": {
+          "medianMs": 0.9823000000000093,
+          "p95Ms": 1.571799999999996
+        }
+      },
+      "identity": {
+        "lineCount": 1000,
+        "wordCount": 1000,
+        "uniqueLineIds": 1000,
+        "uniqueTokenIds": 1000,
+        "tokenCount": 1000,
+        "decorationLineCount": 1000,
+        "uniqueDecorationTokenIds": 1000
+      }
+    },
+    {
+      "wordCount": 5000,
+      "vocabularyType": "repeated",
+      "cold": {
+        "pronunciationLookupMs": 5.176700000000011,
+        "fullDecorationWithColdPronunciationCacheMs": 16.260099999999994,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.24330000000000496,
+          "p95Ms": 0.5984000000000265
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.6550000000000011,
+          "p95Ms": 0.7387999999999977
+        },
+        "familyGrouping": {
+          "medianMs": 0.2481999999999971,
+          "p95Ms": 0.33600000000001273
+        },
+        "decorationDataGeneration": {
+          "medianMs": 6.894299999999987,
+          "p95Ms": 10.15730000000002
+        }
+      },
+      "identity": {
+        "lineCount": 5000,
+        "wordCount": 5000,
+        "uniqueLineIds": 5000,
+        "uniqueTokenIds": 5000,
+        "tokenCount": 5000,
+        "decorationLineCount": 5000,
+        "uniqueDecorationTokenIds": 5000
+      }
+    },
+    {
+      "wordCount": 5000,
+      "vocabularyType": "diverse",
+      "cold": {
+        "pronunciationLookupMs": 4.712199999999996,
+        "fullDecorationWithColdPronunciationCacheMs": 15.393,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.16980000000000928,
+          "p95Ms": 0.509699999999981
+        },
+        "pronunciationLookup": {
+          "medianMs": 0.6345000000000027,
+          "p95Ms": 0.7357999999999834
+        },
+        "familyGrouping": {
+          "medianMs": 0.24679999999997904,
+          "p95Ms": 0.30989999999999895
+        },
+        "decorationDataGeneration": {
+          "medianMs": 6.819000000000017,
+          "p95Ms": 13.745100000000036
+        }
+      },
+      "identity": {
+        "lineCount": 5000,
+        "wordCount": 5000,
+        "uniqueLineIds": 5000,
+        "uniqueTokenIds": 5000,
+        "tokenCount": 5000,
+        "decorationLineCount": 5000,
+        "uniqueDecorationTokenIds": 5000
+      }
+    },
+    {
+      "wordCount": 10000,
+      "vocabularyType": "repeated",
+      "cold": {
+        "pronunciationLookupMs": 5.81389999999999,
+        "fullDecorationWithColdPronunciationCacheMs": 28.206999999999994,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.34909999999999286,
+          "p95Ms": 0.4522999999999797
+        },
+        "pronunciationLookup": {
+          "medianMs": 1.2404999999999973,
+          "p95Ms": 1.480799999999988
+        },
+        "familyGrouping": {
+          "medianMs": 0.5283000000000015,
+          "p95Ms": 0.8422000000000196
+        },
+        "decorationDataGeneration": {
+          "medianMs": 14.22950000000003,
+          "p95Ms": 24.18459999999999
+        }
+      },
+      "identity": {
+        "lineCount": 10000,
+        "wordCount": 10000,
+        "uniqueLineIds": 10000,
+        "uniqueTokenIds": 10000,
+        "tokenCount": 10000,
+        "decorationLineCount": 10000,
+        "uniqueDecorationTokenIds": 10000
+      }
+    },
+    {
+      "wordCount": 10000,
+      "vocabularyType": "diverse",
+      "cold": {
+        "pronunciationLookupMs": 5.703300000000013,
+        "fullDecorationWithColdPronunciationCacheMs": 28.83929999999998,
+        "note": "One sample in a fresh Node process after module import; cold pronunciation cache, not cold module loading."
+      },
+      "warm": {
+        "tokenization": {
+          "medianMs": 0.38230000000001496,
+          "p95Ms": 0.6095999999999719
+        },
+        "pronunciationLookup": {
+          "medianMs": 1.3626999999999896,
+          "p95Ms": 1.5986999999999796
+        },
+        "familyGrouping": {
+          "medianMs": 0.5258000000000038,
+          "p95Ms": 0.7560000000000286
+        },
+        "decorationDataGeneration": {
+          "medianMs": 14.412599999999998,
+          "p95Ms": 20.607899999999972
+        }
+      },
+      "identity": {
+        "lineCount": 10000,
+        "wordCount": 10000,
+        "uniqueLineIds": 10000,
+        "uniqueTokenIds": 10000,
+        "tokenCount": 10000,
+        "decorationLineCount": 10000,
+        "uniqueDecorationTokenIds": 10000
+      }
+    }
+  ]
+}
