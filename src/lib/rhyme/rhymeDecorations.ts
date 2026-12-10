@@ -2,7 +2,10 @@ import { tokenizeLine, isWordLikeToken } from '@/lib/analysis/tokenize'
 import { isStopword } from '@/lib/nlp/stopwords'
 import type { LineInput } from '@/lib/analysis/compute'
 import type { RhymeHighlightMode } from '@/lib/persist/schema'
-import { getPronunciation, normalizeWord as normalizePronunciationWord } from '@/lib/phonetics/pronunciation'
+import {
+  getPronunciationData,
+  normalizeWord as normalizePronunciationWord,
+} from '@/lib/phonetics/pronunciation'
 
 export const RHYME_FAMILY_COLORS = [
   'rgba(208, 178, 112, 0.93)', // warm ochre
@@ -30,7 +33,7 @@ export type RhymeDecorationToken = {
   colorIndex?: number
   underline: boolean
   isEndWord: boolean
-  source?: 'override' | 'cmu' | 'heuristic'
+  source?: 'override' | 'cmu' | 'heuristic' | 'none'
   debugTitle?: () => string
 }
 
@@ -44,7 +47,7 @@ export type RhymeDecorationSnapshot = {
 export const normalizeWord = (word: string) => normalizePronunciationWord(word)
 
 export function getRhymeFamilyKey(word: string): string | null {
-  const pronunciation = getPronunciation(word)
+  const pronunciation = getPronunciationData(word)
   return pronunciation.rhymeKey || null
 }
 
@@ -109,6 +112,7 @@ export function buildRhymeDecorations(
   const tokensByLine = new Map<string, RhymeDecorationToken[]>()
   const underlineSet = new Set(underlineTargets.map((target) => normalizeWord(target)))
   const allTokens: Array<{ id: string; rhymeKey: string }> = []
+  const isProduction = process.env.NODE_ENV === 'production'
 
   lines.forEach((line, lineIndex) => {
     const tokens = tokenizeLine(line.text)
@@ -116,7 +120,7 @@ export function buildRhymeDecorations(
     const lineTokens: RhymeDecorationToken[] = []
     tokens.forEach((token, tokenIndex) => {
       if (!isWordLikeToken(token)) return
-      const pronunciation = getPronunciation(token.analysisKey ?? token.text)
+      const pronunciation = getPronunciationData(token.analysisKey ?? token.text)
       const normalized = pronunciation.normalized
       if (!normalized) return
       if (!options.highlightStopwords && isStopword(normalized)) return
@@ -138,7 +142,9 @@ export function buildRhymeDecorations(
         underline: underlineSet.has(normalized),
         isEndWord,
         source: pronunciation.source,
-        debugTitle: () => `normalized: ${pronunciation.normalized}\nsyllables: ${pronunciation.syllables}\nsource: ${pronunciation.source}\nphones: ${pronunciation.phones.join(' ') || '(none)'}\nrhymeKey: ${pronunciation.rhymeKey}`,
+        debugTitle: isProduction
+          ? undefined
+          : () => `normalized: ${pronunciation.normalized}\nsyllables: ${pronunciation.syllables}\nsource: ${pronunciation.source}\nphones: ${pronunciation.phones.join(' ') || '(none)'}\nrhymeKey: ${pronunciation.rhymeKey}`,
       })
     })
     tokensByLine.set(line.id, lineTokens)

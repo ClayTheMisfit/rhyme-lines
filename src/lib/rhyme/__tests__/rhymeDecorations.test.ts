@@ -1,4 +1,12 @@
+/** @jest-environment node */
+
+import fs from 'node:fs'
+import path from 'node:path'
 import { tokenizeLine, isWordLikeToken } from '@/lib/analysis/tokenize'
+import {
+  installPronunciationData,
+  PRONUNCIATION_DATA_FILENAME,
+} from '@/lib/phonetics/pronunciationData'
 import {
   buildRhymeDecorations,
   computeRhymeFamilies,
@@ -8,6 +16,11 @@ import {
   resolveActiveRhymeFamilyId,
   shouldRenderRhymeToken,
 } from '@/lib/rhyme/rhymeDecorations'
+
+beforeAll(() => {
+  const assetPath = path.join(process.cwd(), 'public', 'rhyme-db', PRONUNCIATION_DATA_FILENAME)
+  installPronunciationData(fs.readFileSync(assetPath))
+})
 
 type TokenInput = { id: string; rhymeKey: string }
 
@@ -53,6 +66,18 @@ describe('computeRhymeFamilies', () => {
 })
 
 describe('buildRhymeDecorations', () => {
+  it('omits pronunciation debug titles only in production', () => {
+    const result = buildRhymeDecorations(
+      [{ id: 'line-0', text: 'cat hat' }],
+      [],
+      { showInternalRhymes: true, highlightStopwords: false },
+    )
+    const tokens = result.tokensByLine.get('line-0') ?? []
+
+    expect(tokens).toHaveLength(2)
+    expect(tokens.every((token) => token.debugTitle === undefined)).toBe(process.env.NODE_ENV === 'production')
+  })
+
   it('leaves familyId undefined when no rhyme families exist', () => {
     const lines = [{ id: 'line-0', text: 'hey my name is clayton' }]
     const result = buildRhymeDecorations(lines, [], { showInternalRhymes: false, highlightStopwords: false })

@@ -348,4 +348,4 @@ The project is compatible with Vercel-style builds through `npm run vercel-build
 
 ## License
 
-No license file or package-level license field is currently specified. Until a license is added, redistribution and reuse terms are undefined.
+The application has no repository-wide license or package-level license field, so its reuse terms remain unspecified. The vendored CMUdict source and generated pronunciation data have separate upstream terms; see [`data/cmudict/LICENSE`](./data/cmudict/LICENSE). This notice does not license the rest of the application.

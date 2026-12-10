@@ -2,18 +2,20 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import zlib from 'node:zlib'
 import {
   BENCHMARK_SIZES,
   BENCHMARK_WARMUPS,
   BENCHMARK_ITERATIONS,
   type VocabularyType,
 } from './rhyme-audit/benchmark'
+import { PRONUNCIATION_DATA_FILENAME } from '@/lib/phonetics/pronunciationData'
 
 const workerPath = path.join(process.cwd(), 'scripts', 'rhyme-audit', 'benchmark-worker.ts')
 const runWorker = (size: number, vocabularyType: VocabularyType, measurement: string) => {
   const result = spawnSync(
     process.execPath,
-    ['--import', 'tsx', workerPath, String(size), vocabularyType, measurement],
+    ['--expose-gc', '--import', 'tsx', workerPath, String(size), vocabularyType, measurement],
     { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 1024 * 1024 },
   )
   if (result.error) throw result.error
@@ -24,6 +26,19 @@ const runWorker = (size: number, vocabularyType: VocabularyType, measurement: st
     coldMs: number
     warm: Record<string, { medianMs: number; p95Ms: number }>
     identity: Record<string, number>
+    pronunciationAssetInitializationMs: number
+    pronunciationAssetHeapBytes: number
+    pronunciationAssetMemory: {
+      assetBytes: number
+      lexemeIndexBytes: number
+      lexemeCount: number
+    }
+    singleLineEditScenario: {
+      changedLineCount: number
+      changedLineId: string
+      unchangedLineCount: number
+      note: string
+    }
   }
 }
 
@@ -35,6 +50,10 @@ for (const size of BENCHMARK_SIZES) {
     documents.push({
       wordCount: size,
       vocabularyType,
+      pronunciationAssetInitializationMs: coldPronunciation.pronunciationAssetInitializationMs,
+      pronunciationAssetHeapBytes: coldPronunciation.pronunciationAssetHeapBytes,
+      pronunciationAssetMemory: coldPronunciation.pronunciationAssetMemory,
+      singleLineEditScenario: coldDecoration.singleLineEditScenario,
       cold: {
         pronunciationLookupMs: coldPronunciation.coldMs,
         fullDecorationWithColdPronunciationCacheMs: coldDecoration.coldMs,
@@ -64,9 +83,44 @@ const report = {
     timings: 'In-process compute only; excludes child startup, browser rendering, DOM geometry, input latency, network, and dictionary asset loading.',
     coldAndWarm: 'Cold pronunciation and first full decoration are measured in separate fresh child processes. Warm metrics use the same child after the cold operation, warmups, then 30 measured iterations.',
   },
+  pronunciationAsset: (() => {
+    const pronunciationPath = path.join(process.cwd(), 'public', 'rhyme-db', PRONUNCIATION_DATA_FILENAME)
+    const bytes = fs.readFileSync(pronunciationPath)
+    const retainedIndex = documents[0]?.pronunciationAssetMemory
+    return {
+      sizeBytes: bytes.byteLength,
+      gzipBytes: zlib.gzipSync(bytes).byteLength,
+      indexedStorageBytes: retainedIndex
+        ? retainedIndex.assetBytes + retainedIndex.lexemeIndexBytes
+        : 0,
+      javascriptHeapDeltaBytes: documents.map((document) => ({
+        wordCount: document.wordCount,
+        vocabularyType: document.vocabularyType,
+        heapDeltaBytes: document.pronunciationAssetHeapBytes,
+      })),
+      initializationMs: documents.map((document) => ({
+        wordCount: document.wordCount,
+        vocabularyType: document.vocabularyType,
+        coldPronunciationMs: document.pronunciationAssetInitializationMs,
+      })),
+      retainedIndex,
+      note: 'Initialization measures local byte scanning and ARPAbet validation in a fresh Node worker; excludes network and browser scheduling. Heap deltas exclude the ArrayBuffer backing stores reported separately.',
+    }
+  })(),
   documents,
 }
 
-const outputPath = path.join(process.cwd(), 'docs', 'rhyme-highlighting', '01-performance-baseline-corrected.json')
+const outputSuffix = process.env.RHYME_AUDIT_OUTPUT_SUFFIX
+if (outputSuffix && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(outputSuffix)) {
+  throw new Error('RHYME_AUDIT_OUTPUT_SUFFIX must contain lowercase letters, numbers, and hyphens only')
+}
+const outputPath = path.join(
+  process.cwd(),
+  'docs',
+  'rhyme-highlighting',
+  outputSuffix
+    ? `${outputSuffix}-performance-report.json`
+    : '01-performance-baseline-corrected.json',
+)
 fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8')
 console.log(`Wrote ${outputPath}`)

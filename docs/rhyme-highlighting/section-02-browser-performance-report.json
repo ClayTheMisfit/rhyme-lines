@@ -1,0 +1,5573 @@
+{
+  "reportVersion": "1.0.0",
+  "generatedAt": "2026-12-10T11:38:15.120Z",
+  "browser": {
+    "name": "chromium",
+    "version": "143.0.7499.4"
+  },
+  "nodeVersion": "v22.23.5",
+  "methodology": {
+    "samplesPerScenario": 100,
+    "scenarios": [
+      "cold-start",
+      "warm-typing",
+      "deletion",
+      "paste",
+      "large-document",
+      "loading",
+      "recovery"
+    ],
+    "handlerCost": "Input capture-to-bubble duration includes synchronous editor/React event handling.",
+    "frameCost": "Input capture to the next requestAnimationFrame; this is a frame proxy, not a paint timestamp.",
+    "analysisCost": "Worker round-trip includes debounce/dispatch only when the worker responds; computeMs is the worker-reported analysis time.",
+    "longTasks": "PerformanceLongTaskTiming entries include browser-provided container attribution where available.",
+    "largeDocument": "10,000 words across 1,000 lines; each edit scenario measures 100 inputs on the final line.",
+    "mainThreadProfile": "Separate cold 10,000-word page run, sampled with Chrome DevTools Profiler; top frames are inclusive of startup."
+  },
+  "mainThreadProfile": {
+    "wordCount": 10000,
+    "lineCount": 1000,
+    "sampledProfileDurationMs": 1464.78,
+    "topFunctions": [
+      {
+        "frame": "(idle)\t\t0",
+        "sampledSelfTimeMs": 924.67
+      },
+      {
+        "frame": "(program)\t\t0",
+        "sampledSelfTimeMs": 168.19
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/0aeqib6p6jmnx.js\t1",
+        "sampledSelfTimeMs": 52.288
+      },
+      {
+        "frame": "W\thttp://localhost:3000/_next/static/chunks/turbopack-077hmtqrhcoji.js\t1",
+        "sampledSelfTimeMs": 29.852
+      },
+      {
+        "frame": "(garbage collector)\t\t0",
+        "sampledSelfTimeMs": 27.743
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/2oxg9g7gd628q.js\t1",
+        "sampledSelfTimeMs": 24.223
+      },
+      {
+        "frame": "a\thttp://localhost:3000/_next/static/chunks/2jtpcfl2by2nc.js\t1",
+        "sampledSelfTimeMs": 15.232
+      },
+      {
+        "frame": "a\thttp://localhost:3000/_next/static/chunks/0aeqib6p6jmnx.js\t1",
+        "sampledSelfTimeMs": 13.679
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/2jtpcfl2by2nc.js\t1",
+        "sampledSelfTimeMs": 11.193
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/39_j1bdzreq0m.js\t1",
+        "sampledSelfTimeMs": 9.473
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/2birzf23btlrj.js\t2",
+        "sampledSelfTimeMs": 9.25
+      },
+      {
+        "frame": "O\thttp://localhost:3000/_next/static/chunks/turbopack-077hmtqrhcoji.js\t1",
+        "sampledSelfTimeMs": 8.482
+      },
+      {
+        "frame": "(anonymous)\t\t98",
+        "sampledSelfTimeMs": 7.822
+      },
+      {
+        "frame": "h\thttp://localhost:3000/_next/static/chunks/2birzf23btlrj.js\t2",
+        "sampledSelfTimeMs": 7.761
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/0e-olujeudkpz.js\t1",
+        "sampledSelfTimeMs": 6.186
+      },
+      {
+        "frame": "ax\thttp://localhost:3000/_next/static/chunks/39_j1bdzreq0m.js\t1",
+        "sampledSelfTimeMs": 6.134
+      },
+      {
+        "frame": "f\thttp://localhost:3000/_next/static/chunks/turbopack-077hmtqrhcoji.js\t1",
+        "sampledSelfTimeMs": 5.579
+      },
+      {
+        "frame": "addEventListener\t\t0",
+        "sampledSelfTimeMs": 5.337
+      },
+      {
+        "frame": "e\thttp://localhost:3000/_next/static/chunks/0gy1dczh8t-w0.js\t2",
+        "sampledSelfTimeMs": 4.815
+      },
+      {
+        "frame": "x\thttp://localhost:3000/_next/static/chunks/12m4_njott5ug.js\t1",
+        "sampledSelfTimeMs": 4.725
+      },
+      {
+        "frame": "d\thttp://localhost:3000/_next/static/chunks/2jtpcfl2by2nc.js\t1",
+        "sampledSelfTimeMs": 4.463
+      },
+      {
+        "frame": "iE\thttp://localhost:3000/_next/static/chunks/39_j1bdzreq0m.js\t1",
+        "sampledSelfTimeMs": 3.116
+      },
+      {
+        "frame": "ih\thttp://localhost:3000/_next/static/chunks/39_j1bdzreq0m.js\t1",
+        "sampledSelfTimeMs": 3.113
+      },
+      {
+        "frame": "(anonymous)\thttp://localhost:3000/_next/static/chunks/1d-3ziz_810o8.js\t1",
+        "sampledSelfTimeMs": 3.111
+      },
+      {
+        "frame": "query\t\t4925",
+        "sampledSelfTimeMs": 3.107
+      }
+    ],
+    "longTasks": [
+      {
+        "startTime": 97.5,
+        "durationMs": 63,
+        "attribution": [
+          {
+            "name": "unknown",
+            "containerType": "window",
+            "containerName": ""
+          }
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "scenario": "cold-start",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 8.100000001490116,
+        "p95Ms": 15.699999995529652,
+        "maxMs": 18
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.30000000447034836,
+        "p95Ms": 0.6999999955296516,
+        "maxMs": 1.2999999970197678
+      },
+      "samplesBeforePronunciationReady": 100,
+      "pronunciationReadyAtMs": 668.3999999985099,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 213,
+            "roundTripMs": 172.60000000149012,
+            "computeMs": 1
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 0,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 29400000,
+        "totalJSHeapSize": 72200000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 324.30000000447035,
+          "keydownToInputMs": 0.9000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 11.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 328.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 7
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 332.80000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3.0999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 337.3999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 341.70000000298023,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 10.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 345.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 349.20000000298023,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 2.6999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 353.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 15.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 356.70000000298023,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 11.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 359.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 9
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 362.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 6.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 365.20000000298023,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 369.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 373.30000000447035,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 11.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 382.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 2
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 386,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 16
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 389,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 391.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 10.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 394.70000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 7.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 397.70000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 4.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 400.70000000298023,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 404.80000000447035,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 407.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 411,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 7.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 414,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 417.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 420.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 13.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 424.20000000298023,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 10.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 427.80000000447035,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 6.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 430.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 433.70000000298023,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 437,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 439.3999999985099,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 11.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 442.70000000298023,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 8.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 445.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 448.70000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 2.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 451.80000000447035,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 454.3999999985099,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 456.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 461.8999999985099,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 464.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 2.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 468.20000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 16.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 471.20000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 13.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 473.70000000298023,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 10.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 476.5,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 8
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 480.30000000447035,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 4.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 483.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 487,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 489.8999999985099,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 10.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 493.30000000447035,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 7.0999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 496,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 498.70000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1.6999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 501.20000000298023,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 503.70000000298023,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 13.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 506.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 10.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 510.30000000447035,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 512.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 4.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 514.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 2
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 517.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 18
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 520.2000000029802,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 522.5,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 526.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 9.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 529.3000000044703,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 6.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 534.3000000044703,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 1.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 537.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 541.6000000014901,
+          "keydownToInputMs": 1.2999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 9.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 544.1000000014901,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 7.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 546.7000000029802,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 4.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 549.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 556,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 11.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 560.1000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 565.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 568.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 14.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 571.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 573.8999999985099,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 9.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 576.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 6.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 579.7000000029802,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 582.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 585.3999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 587.8000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 13.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 590.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 595,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 6
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 598.3999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 601.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 16.19999999552965
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 604.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 607.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 610.3000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 613.3999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 619,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 16
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 622.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 12.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 625.8000000044703,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 9.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 628.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 6.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 631.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 3.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 634.1000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 638.2000000029802,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 12.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 640.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 643,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 645.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 647.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 650.3000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 0.7999999970197678
+        }
+      ]
+    },
+    {
+      "scenario": "warm-typing",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 7.800000004470348,
+        "p95Ms": 15.400000005960464,
+        "maxMs": 16.900000005960464
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.20000000298023224,
+        "p95Ms": 0.5,
+        "maxMs": 0.8999999985098839
+      },
+      "samplesBeforePronunciationReady": 0,
+      "pronunciationReadyAtMs": 428.20000000298023,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 212,
+            "roundTripMs": 0.8000000044703484,
+            "computeMs": 0.5
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 0,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 31200000,
+        "totalJSHeapSize": 47400000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 947.8000000044703,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 6.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 953.3000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 1.3999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 957.3000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 961.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 8.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 965.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 4.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 968.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 1.3999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 972,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 976.2000000029802,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 980.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 984.1000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 2
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 987.5,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 15.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 990.6000000014901,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 995.2000000029802,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 7.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 997.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1000,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 2.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1003.7000000029802,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1006.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1010,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 9.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1014.1000000014901,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1016.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 2.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1020.5,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 16.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1023.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1026.4000000059605,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1029.1000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 8.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1031.9000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1035,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1039.4000000059605,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1042.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 11.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1045.3000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1047.7000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1050.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1053.2000000029802,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1056.3000000044703,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1059,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1061.3000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1064.3000000044703,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1067.4000000059605,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 2.1999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1071.2000000029802,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 15.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1075.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1078.9000000059605,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 7.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1082.3000000044703,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 4.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1084.6000000014901,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 2.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1087.3000000044703,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 16
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1089.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1092,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 11.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1094.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1097.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1099.4000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1102.4000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1105,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1107.3000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1111.7000000029802,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 7.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1114.6000000014901,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1118,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 1.3000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1121.3000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1125.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 11.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1129,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 7.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1131.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 4.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1134.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 2.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1137.4000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1140.4000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 12
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1143.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1146.3000000044703,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1149,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1151.3000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1154.9000000059605,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1158.2000000029802,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 12.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1166.6000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1169.3000000044703,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1172.5,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 13.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1175.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1178,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 7.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1181.3000000044703,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 4.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1184.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 1.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1187.6000000014901,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 15.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1190.4000000059605,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1192.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1195.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1197.9000000059605,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 4.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1200.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 2.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1205.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 15.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1208.7000000029802,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1212,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1214.7000000029802,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 6.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1217.1000000014901,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1219.9000000059605,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1222.3000000044703,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 13.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1225.2000000029802,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 10.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1228.7000000029802,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 6.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1230.8000000044703,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 4.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1233.6000000014901,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 2
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1236.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 16.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1239.1000000014901,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1241.5,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 10.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1243.9000000059605,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 8.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1245.8000000044703,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1247.9000000059605,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 4.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1249.9000000059605,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 2.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1252.9000000059605,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 16.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1256.2000000029802,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.100000001490116
+        }
+      ]
+    },
+    {
+      "scenario": "deletion",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 7.600000001490116,
+        "p95Ms": 15.300000004470348,
+        "maxMs": 18.200000002980232
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.30000000447034836,
+        "p95Ms": 0.6000000014901161,
+        "maxMs": 0.8999999985098839
+      },
+      "samplesBeforePronunciationReady": 0,
+      "pronunciationReadyAtMs": 447.79999999701977,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 214,
+            "roundTripMs": 0.7999999970197678,
+            "computeMs": 0.5
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 0,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 31200000,
+        "totalJSHeapSize": 47400000
+      },
+      "inputTypes": {
+        "deleteContentBackward": 100
+      },
+      "samples": [
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 969.8999999985099,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 2.899999998509884
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 975.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 9.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 980.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 4.800000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 983.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 1.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 987.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 990.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 10.299999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 993.0999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 7.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 995.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 5.299999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 998.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.1999999955296516
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1003.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1007.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.199999995529652
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1010,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5999999940395355
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1012.0999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1015.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1018.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1021.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 12.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1023.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.700000002980232
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1025.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 7.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1028.0999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 5.4000000059604645
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1031,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 2.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1034.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 16.100000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1036.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 13.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1039.5999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.900000005960464
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1042.1999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1044.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 5.700000002980232
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1047.6999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 2.8000000044703484
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1051.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1054.6999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1057.5999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 9.400000005960464
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1060.1999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 6.800000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1062.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 4.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1065.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 1.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1069.2999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 15.299999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1072.3999999985099,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 12.199999995529652
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1075.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 8.799999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1078.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.199999995529652
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1081.2999999970198,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2999999970197678
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1083.6999999955297,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1086.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 14.700000002980232
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1090.0999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 11.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1092.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1094.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 6.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1098.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1100.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1103.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1105.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 11.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1107.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 9
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1110.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 6.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1112.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 4.100000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1115.2999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 1.6000000014901161
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1118.6999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 18.200000002980232
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1121.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 15.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1124.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 12.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1127.5,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 9.399999998509884
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1129.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 7
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1131.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1134.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 2.7000000029802322
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1139.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 11.799999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1142.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 8.399999998509884
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1145.7999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1148.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1152.1999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1155.5,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 11.299999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1158.7999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1161.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1164.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1167.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1177.1999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1179.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 3.600000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1182.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1185.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 17.19999999552965
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1188,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 14.699999995529652
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1191.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 11.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1194.5,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 8.199999995529652
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1197.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 4.799999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1200,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 2.6999999955296516
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1202,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.6999999955296516
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1204.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1206.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 11.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1208.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 9.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1210.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 7.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1212.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 5.300000004470348
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1215.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 2.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1217.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.6000000014901161
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1219.5999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 14.400000005960464
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1221.5999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.400000005960464
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1223.5999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.400000005960464
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1225.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8.100000001490116
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1228.0999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 5.9000000059604645
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1230.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1233.1999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8000000044703484
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1236.6999999955297,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1239.5,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 11.599999994039536
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1242.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1245.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1247.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2999999970197678
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1250.0999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1253.0999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 13.700000002980232
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1256.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 10.299999997019768
+        },
+        {
+          "inputType": "deleteContentBackward",
+          "startedAt": 1259.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        }
+      ]
+    },
+    {
+      "scenario": "paste",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.19999999552965164
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 8.400000005960464,
+        "p95Ms": 15.300000004470348,
+        "maxMs": 16.899999998509884
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.5999999940395355,
+        "p95Ms": 0.9000000059604645,
+        "maxMs": 1.5
+      },
+      "samplesBeforePronunciationReady": 0,
+      "pronunciationReadyAtMs": 417.59999999403954,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 100,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 411,
+            "roundTripMs": 4.200000002980232,
+            "computeMs": 3.7000000029802322
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 0,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 31200000,
+        "totalJSHeapSize": 50400000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 931.8999999985099,
+          "keydownToInputMs": 1.5,
+          "handlerMs": 0.19999999552965164,
+          "nextFrameMs": 9.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 939.5999999940395,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 946.5999999940395,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 8.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 952.5,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 2.5999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 956.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 960.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 11.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 966.2999999970198,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 6
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 969.6999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 974.1999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 14.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 978.5999999940395,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 9.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 983.1999999955297,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 5.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 987.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 991.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 14.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 995.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 10.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 999,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 6.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1003.3999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 2.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1007.5999999940395,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1010.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 10.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1014.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 7.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1018.3999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 3.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1023.8999999985099,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 14.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1028.5999999940395,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 10.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1033.2999999970198,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1036.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1041.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1044.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 10
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1048.5,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 6.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1051.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 3.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1056.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1060.2999999970198,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1064.3999999985099,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1068.2999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1072.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 16.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1075.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1080,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 8.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1083.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1087.7999999970198,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1092.7999999970198,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 11.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1098,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 6.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1101.8999999985099,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 2.6999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1106.5,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 14.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1110.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 10.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1114.6999999955297,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 6.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1118.8999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 2.6999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1125.5999999940395,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1130.6999999955297,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 9
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1136.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1141.6999999955297,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 15.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1147.5999999940395,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 9.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1151.6999999955297,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 5.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1155.6999999955297,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 1.3000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1160.7999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 16.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1165.3999999985099,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 12.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1169.7999999970198,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 8
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1181.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 6.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1185.6999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 2.3000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1190.1999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1193.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1197.2999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 8.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1201.1999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 4.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1205,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 1.0999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1209,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1212.0999999940395,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 9.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1216.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1220.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 1.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1225.1999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1229.0999999940395,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 8.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1232.2999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1236,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 1.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1240.1999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 14.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1243.6999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 11.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1247.0999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 7.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1251.2999999970198,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 3.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1258.0999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1262,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 9.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1265.8999999985099,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 5.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1270.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1275.5,
+          "keydownToInputMs": 0.9000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 13.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1280.1999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1284,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 4.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1287.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1291.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1296,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 8.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1299.5,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 5.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1303.8999999985099,
+          "keydownToInputMs": 0.8000000044703484,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1308.8999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 12.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1313.8999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1319,
+          "keydownToInputMs": 0.9000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 2.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1323.0999999940395,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 14.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1328.2999999970198,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 9.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1332,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 5.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1336.7999999970198,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1340.6999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 14.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1345.8999999985099,
+          "keydownToInputMs": 0.7000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 9.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1349.5999999940395,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1352.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 2.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1356.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1359.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 12.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1363.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 8.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1366.6999999955297,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 5.600000001490116
+        }
+      ]
+    },
+    {
+      "scenario": "large-document",
+      "wordCount": 10000,
+      "lineCount": 1000,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.5
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 14.100000001490116,
+        "p95Ms": 20.899999998509884,
+        "maxMs": 44.79999999701977
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 1.1000000014901161,
+        "p95Ms": 1.6000000014901161,
+        "maxMs": 3.100000001490116
+      },
+      "samplesBeforePronunciationReady": 0,
+      "pronunciationReadyAtMs": 503.1000000014901,
+      "pageLongTasks": [
+        {
+          "startTime": 91.39999999850988,
+          "durationMs": 51,
+          "attribution": [
+            {
+              "name": "unknown",
+              "containerType": "window",
+              "containerName": ""
+            }
+          ]
+        }
+      ],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 244,
+            "roundTripMs": 12.300000004470348,
+            "computeMs": 8.699999995529652
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 0,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 35100000,
+        "totalJSHeapSize": 131000000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 1028.5,
+          "keydownToInputMs": 3.100000001490116,
+          "handlerMs": 0,
+          "nextFrameMs": 44.79999999701977
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1088.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 20.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1124.6999999955297,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1149.8999999985099,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 20.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1186.2999999970198,
+          "keydownToInputMs": 1.6999999955296516,
+          "handlerMs": 0.5,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1220.1999999955297,
+          "keydownToInputMs": 1.2999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 14.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1250.6999999955297,
+          "keydownToInputMs": 1.2999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 14.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1276.8999999985099,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1310.3999999985099,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 17
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1343.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 17.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1372.2999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 22.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1411.8999999985099,
+          "keydownToInputMs": 1.6000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 15.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1444.6999999955297,
+          "keydownToInputMs": 1.1999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1475.8999999985099,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1505.5,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1536.6000000014901,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1560.7999999970198,
+          "keydownToInputMs": 1.2999999970197678,
+          "handlerMs": 0,
+          "nextFrameMs": 13.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1586.6999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 20.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1620.6000000014901,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1651.3999999985099,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1677,
+          "keydownToInputMs": 1.3000000044703484,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1706,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1735.1000000014901,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 12.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1760.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1785.1000000014901,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 19.19999999552965
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1817.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1843.1999999955297,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1872.6999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1901.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.20000000298023224,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1927.6999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1952.6000000014901,
+          "keydownToInputMs": 1.3000000044703484,
+          "handlerMs": 0,
+          "nextFrameMs": 19.69999999552965
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1996.5,
+          "keydownToInputMs": 1.3000000044703484,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2026.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2050.2999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 19.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2085.7999999970198,
+          "keydownToInputMs": 1.1999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2115.1999999955297,
+          "keydownToInputMs": 1.1999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 12.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2143.60000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2173.89999999851,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2198.6999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 19.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2230.2999999970198,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2258,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2289.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2312.89999999851,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 21
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2343.60000000149,
+          "keydownToInputMs": 1.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.099999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2372,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2403.5,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2428.39999999851,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 19.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2457.60000000149,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 13.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2481.5,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 20
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2511.5,
+          "keydownToInputMs": 1.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2535.7999999970198,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 18.80000000447035
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2563.2999999970198,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 18.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2591.6999999955297,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 13.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2621.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2653.2999999970198,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 12.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2676.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2706.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2736.6999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 12.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2761.5,
+          "keydownToInputMs": 1.3000000044703484,
+          "handlerMs": 0,
+          "nextFrameMs": 14.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2794.60000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 15.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2831.5,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2865.5,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2897.10000000149,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 13.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2926.6999999955297,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.400000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2960.7999999970198,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 13.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 2990.10000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 15.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3029.10000000149,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3059,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3090.60000000149,
+          "keydownToInputMs": 1,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 13.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3121.10000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3154.39999999851,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3185.39999999851,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 14.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3217.89999999851,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 13.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3243.5,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3273.60000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.599999994039536
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3307.2999999970198,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 13.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3338.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3369.60000000149,
+          "keydownToInputMs": 0.9000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 13.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3400.39999999851,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3427.10000000149,
+          "keydownToInputMs": 1.5,
+          "handlerMs": 0,
+          "nextFrameMs": 14.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3460,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3490,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3522.39999999851,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3554,
+          "keydownToInputMs": 0.8999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3588.1999999955297,
+          "keydownToInputMs": 1.0999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 13.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3617.60000000149,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3643.39999999851,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3675.2999999970198,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 13.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3705.60000000149,
+          "keydownToInputMs": 1.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3741,
+          "keydownToInputMs": 1,
+          "handlerMs": 0,
+          "nextFrameMs": 14.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3772.39999999851,
+          "keydownToInputMs": 1.2999999970197678,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3805.89999999851,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3836.7999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3869.2999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3899.89999999851,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3930.60000000149,
+          "keydownToInputMs": 2.100000001490116,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 30.69999999552965
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 3979.2999999970198,
+          "keydownToInputMs": 1.1000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 18.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 4021.6999999955297,
+          "keydownToInputMs": 1.1999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 16
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 4063.1999999955297,
+          "keydownToInputMs": 1.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 20.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 4103.39999999851,
+          "keydownToInputMs": 1.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 14.700000002980232
+        }
+      ]
+    },
+    {
+      "scenario": "loading",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 7.600000001490116,
+        "p95Ms": 15.300000004470348,
+        "maxMs": 16.5
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.20000000298023224,
+        "p95Ms": 0.5999999940395355,
+        "maxMs": 0.7999999970197678
+      },
+      "samplesBeforePronunciationReady": 100,
+      "pronunciationReadyAtMs": null,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 3,
+        "pronunciationDataLoadMessages": 1,
+        "analysisRequests": 1,
+        "analysisResponses": 0,
+        "roundTrips": []
+      },
+      "assetRequests": {
+        "count": 2,
+        "routeAttempts": 2,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [],
+        "responseContentLengthBytes": []
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 20500000,
+        "totalJSHeapSize": 64000000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 198.79999999701977,
+          "keydownToInputMs": 0.7999999970197678,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 13.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 204.10000000149012,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 209,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 213.69999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 15.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 216.69999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 220.60000000149012,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 8.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 224.39999999850988,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 4.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 227.10000000149012,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 1.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 231.29999999701977,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 16.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 234.89999999850988,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 12.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 238.39999999850988,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 9.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 241.89999999850988,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 5.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 246.29999999701977,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 1.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 256,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 258.69999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 4.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 262.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 265.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 15.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 267.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 13
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 270.19999999552965,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 10.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 273,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 7.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 275.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 4.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 279.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 282.1000000014901,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 284.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 11.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 286.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 9.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 288.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 7.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 290.69999999552965,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 5.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 292.69999999552965,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 3.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 295.19999999552965,
+          "keydownToInputMs": 0.6999999955296516,
+          "handlerMs": 0,
+          "nextFrameMs": 0.9000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 298.1000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 16
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 301.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 305.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 308.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.9000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 310.1000000014901,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 4
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 313.19999999552965,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 0.9000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 316.29999999701977,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 13.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 319.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 9.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 322,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 324.29999999701977,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 5.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 326.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 2.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 328.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 330.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 332.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 335.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 10.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 337.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 8.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 339.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 342.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 345.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 347.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 350.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 12.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 352.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 355.1000000014901,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 357.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 359.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 361.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 364,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 366.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 12.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 368.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 10.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 370.79999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 372.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 375.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 377.69999999552965,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 1.3000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 380.5,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 14.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 382.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 385.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 388.5,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 6.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 391.5,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 393.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.6999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 396.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 15.900000005960464
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 401.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 403.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 406.19999999552965,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5.9000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 408.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 413.19999999552965,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 16.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 415.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 418.19999999552965,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 11.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 420.8999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 423.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 6
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 425.69999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 428.3999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 431,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 433,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12.699999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 435.29999999701977,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 437.69999999552965,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 8
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 440.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 5.199999995529652
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 442.3999999985099,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 3.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 444.6000000014901,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1.0999999940395355
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 448.1000000014901,
+          "keydownToInputMs": 0.6000000014901161,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 450.29999999701977,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 12.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 452.6000000014901,
+          "keydownToInputMs": 0.4000000059604645,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 455,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 457.3999999985099,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 5.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 459.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 461.29999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 1.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 463.3999999985099,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 15.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 466.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 12.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 468.19999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 471.79999999701977,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 7
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 475.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 477.69999999552965,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        }
+      ]
+    },
+    {
+      "scenario": "recovery",
+      "wordCount": 1,
+      "lineCount": 1,
+      "sampleCount": 100,
+      "inputHandler": {
+        "count": 100,
+        "medianMs": 0,
+        "p95Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      "inputToNextFrame": {
+        "count": 100,
+        "medianMs": 8.100000001490116,
+        "p95Ms": 15.299999997019768,
+        "maxMs": 17.399999998509884
+      },
+      "keydownToInput": {
+        "count": 100,
+        "medianMs": 0.20000000298023224,
+        "p95Ms": 0.5,
+        "maxMs": 1.2000000029802322
+      },
+      "samplesBeforePronunciationReady": 0,
+      "pronunciationReadyAtMs": 1254.0999999940395,
+      "pageLongTasks": [],
+      "editingLongTasks": [],
+      "pasteEventCount": 0,
+      "workers": {
+        "count": 4,
+        "pronunciationDataLoadMessages": 2,
+        "analysisRequests": 1,
+        "analysisResponses": 1,
+        "roundTrips": [
+          {
+            "seq": 211,
+            "roundTripMs": 0.7000000029802322,
+            "computeMs": 0.5
+          }
+        ]
+      },
+      "assetRequests": {
+        "count": 3,
+        "routeAttempts": 3,
+        "requests": [
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          },
+          {
+            "resourceType": "fetch",
+            "url": "http://localhost:3000/rhyme-db/pronunciations.v2.txt?v=2"
+          }
+        ],
+        "statuses": [
+          503,
+          200,
+          200
+        ],
+        "responseContentLengthBytes": [
+          17,
+          0,
+          0
+        ]
+      },
+      "resourceTimings": [],
+      "memory": {
+        "usedJSHeapSize": 29400000,
+        "totalJSHeapSize": 72200000
+      },
+      "inputTypes": {
+        "insertText": 100
+      },
+      "samples": [
+        {
+          "inputType": "insertText",
+          "startedAt": 1369.8999999985099,
+          "keydownToInputMs": 1.2000000029802322,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 3
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1375.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 12.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1379.5999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 8.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1383.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 4.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1387,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 1.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1390.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1394.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1398.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1401.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1404,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1406.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1409.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1413.0999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1415.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1418.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 2.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1422.2999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 14.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1425.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1428.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1431.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 6
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1434,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 3.1999999955296516
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1438,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 17.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1441.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1443.7999999970198,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 11.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1446.3999999985099,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 9
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1448.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 6.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1451.0999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 4.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1453.6999999955297,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 1.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1456.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1460.0999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 12.300000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1462.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 9.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1465.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 7.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1467.5999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 4.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1471.3999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1475.2999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 13.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1478.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1481.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1483.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 5.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1487.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1491.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 14.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1493.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1496,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1498.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 6.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1501.5999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 3.8000000044703484
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1504.2999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 1.1000000014901161
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1507.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1510.6999999955297,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 9.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1513.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 6.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1516.0999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 4.4000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1519.5999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 0.9000000059604645
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1522.3999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 15.299999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1526.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1530.5999999940395,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 7.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1533.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1536.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1539.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 15.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1542.2999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 12.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1546.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 8.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1549.7999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 5.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1552.6999999955297,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 2.2000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1556,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1558.5999999940395,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 13.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1561.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 10.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1564,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 7.799999997019768
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1566.7999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1569.5,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 2.2999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1572.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 14.700000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1575.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 12.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1577.8999999985099,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 9.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1581.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 6.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1583.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 3.7000000029802322
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1586.5,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.09999999403953552,
+          "nextFrameMs": 0.8999999985098839
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1590.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1593.5,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 11
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1596.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1599.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 5.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1601.8999999985099,
+          "keydownToInputMs": 0.30000000447034836,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1605.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 16.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1609.3999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 12
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1611.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1614.1999999955297,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 7.200000002980232
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1616.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 4.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1618.8999999985099,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 2.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1622.1999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 15
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1624.5999999940395,
+          "keydownToInputMs": 0.09999999403953552,
+          "handlerMs": 0,
+          "nextFrameMs": 12.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1626.6999999955297,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 10.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1629.7999999970198,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 7.399999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1633.2999999970198,
+          "keydownToInputMs": 0.3999999985098839,
+          "handlerMs": 0,
+          "nextFrameMs": 3.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1636.3999999985099,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 0.7999999970197678
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1639.1999999955297,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0,
+          "nextFrameMs": 15.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1642.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 12
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1644.8999999985099,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 9.899999998509884
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1647.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 7.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1649.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 5.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1651.6999999955297,
+          "keydownToInputMs": 0.10000000149011612,
+          "handlerMs": 0,
+          "nextFrameMs": 3.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1657.5999999940395,
+          "keydownToInputMs": 0.5999999940395355,
+          "handlerMs": 0,
+          "nextFrameMs": 14.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1661.7999999970198,
+          "keydownToInputMs": 0.29999999701976776,
+          "handlerMs": 0,
+          "nextFrameMs": 10.600000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1664.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 8.100000001490116
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1666.5999999940395,
+          "keydownToInputMs": 0.19999999552965164,
+          "handlerMs": 0,
+          "nextFrameMs": 5.800000004470348
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1669.8999999985099,
+          "keydownToInputMs": 0.5,
+          "handlerMs": 0.10000000149011612,
+          "nextFrameMs": 2.5
+        },
+        {
+          "inputType": "insertText",
+          "startedAt": 1673.2999999970198,
+          "keydownToInputMs": 0.20000000298023224,
+          "handlerMs": 0,
+          "nextFrameMs": 14.200000002980232
+        }
+      ]
+    }
+  ]
+}

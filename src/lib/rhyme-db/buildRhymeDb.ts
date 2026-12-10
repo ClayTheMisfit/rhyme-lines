@@ -1,12 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { normalizeLexeme } from './normalizeLexeme'
+import { countArpabetSyllables, type ParsedEntry } from './cmuDict'
 import { RHYME_DB_VERSION } from './version'
 
-export type ParsedEntry = {
-  word: string
-  phonemes: string[]
-}
+export { parseCmuDict, parseCmuDictWithDiagnostics } from './cmuDict'
+export type { ParsedEntry } from './cmuDict'
 
 export type RhymeIndex = {
   keys: string[]
@@ -59,7 +57,7 @@ const stripStress = (phoneme: string) => phoneme.replace(STRESS_REGEX, '')
 const isVowel = (phoneme: string) => VOWELS.has(stripStress(phoneme))
 
 export const countSyllables = (phonemes: string[]) =>
-  phonemes.reduce((count, phoneme) => (isVowel(phoneme) ? count + 1 : count), 0)
+  countArpabetSyllables(phonemes)
 
 const lastVowelIndex = (phonemes: string[]) => {
   for (let index = phonemes.length - 1; index >= 0; index -= 1) {
@@ -112,40 +110,6 @@ export const getCodaKey = (phonemes: string[]) => {
     .slice(targetIndex + 1)
     .map((phoneme) => stripStress(phoneme))
     .join('-')
-}
-
-export const parseCmuDict = (content: string): ParsedEntry[] => {
-  const entries: ParsedEntry[] = []
-
-  for (const rawLine of content.split(/\r?\n/)) {
-    const line = rawLine.trim()
-    if (!line || line.startsWith(';;;')) {
-      continue
-    }
-
-    const parts = line.split(/\s+/)
-    if (parts.length < 2) {
-      continue
-    }
-
-    const rawWord = parts[0]
-    const word = normalizeLexeme(rawWord)
-    if (!word) {
-      continue
-    }
-    const phonemes = parts.slice(1)
-
-    if (countSyllables(phonemes) === 0) {
-      continue
-    }
-
-    entries.push({
-      word,
-      phonemes,
-    })
-  }
-
-  return entries
 }
 
 const buildIndex = (entries: ParsedEntry[], wordIds: Map<string, number>) => {

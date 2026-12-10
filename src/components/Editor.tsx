@@ -24,6 +24,7 @@ import { useResizeObservedGeometryInvalidation } from '@/hooks/useResizeObserved
 import { applyRhymeReplacement, type RhymeTargetRange } from '@/lib/editor/rhymeReplacement'
 import type { SelectionSnapshot } from '@/editor/types'
 import { restoreSelection as restoreEditorSelection } from '@/editor/selection/restoreSelection'
+import { initializePronunciationData } from '@/lib/phonetics/pronunciationData'
 
 const PLACEHOLDER_TEXT = 'Start writing…'
 const DEBUG_EDITOR = process.env.NEXT_PUBLIC_DEBUG_EDITOR === '1'
@@ -143,6 +144,8 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
   useBadgeShortcuts()
 
   const { analysis, analysisMode, scheduleAnalysis, metrics } = useAnalysisWorker(documentId)
+  const scheduleAnalysisRef = useRef(scheduleAnalysis)
+  scheduleAnalysisRef.current = scheduleAnalysis
   const { activeLineIds, viewportRange } = useLineVirtualization({
     containerRef,
     lineElementsRef,
@@ -169,6 +172,38 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
   const [rhymeRecomputeSignal, setRhymeRecomputeSignal] = useState(0)
   const debouncedLineInputsForRhymes = useDebouncedValue(lineInputs, RHYME_DECORATION_DEBOUNCE_MS)
 
+  useEffect(() => {
+    let active = true
+    let retryTimer: number | null = null
+    const loadPronunciationData = async (attempt: number) => {
+      try {
+        const createWorker = typeof Worker === 'undefined'
+          ? undefined
+          : (await import('@/workers/createPronunciationDataWorker')).createPronunciationDataWorker
+        await initializePronunciationData(undefined, createWorker)
+        if (!active) return
+        setRhymeRecomputeSignal((value) => value + 1)
+        if (analysisLinesRef.current.length) {
+          scheduleAnalysisRef.current(analysisLinesRef.current, 'typing')
+        }
+      } catch (error: unknown) {
+        if (!active) return
+        if (attempt < 2) {
+          retryTimer = window.setTimeout(() => {
+            void loadPronunciationData(attempt + 1)
+          }, 250)
+          return
+        }
+        console.error('[pronunciation] Failed to load pronunciation data', error)
+      }
+    }
+
+    void loadPronunciationData(1)
+    return () => {
+      active = false
+      if (retryTimer !== null) window.clearTimeout(retryTimer)
+    }
+  }, [])
 
   useEffect(() => {
     const handleRecompute = () => {

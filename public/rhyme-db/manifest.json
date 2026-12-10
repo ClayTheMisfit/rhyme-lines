@@ -1,6 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-09-12T13:48:03.885Z",
-  "sha256": "88eaf2101676094dce8e1ab55d6c3bb85cbb4375daef4aa7ea50a385f43c643e",
-  "sizeBytes": 5260844
+  "generatedAt": "2026-12-05T07:15:48.837Z",
+  "sha256": "e1696e56745ba57eb6a5d808f1304ecacffb96702e3a65473c4ad42057983313",
+  "sizeBytes": 5259813,
+  "pronunciation": {
+    "version": 2,
+    "filename": "pronunciations.v2.txt",
+    "sha256": "ff7990031974b630e707826b0e3131a70212b8e70765a55d61bd0a8e2e8c56c6",
+    "sizeBytes": 3707851,
+    "lexemeCount": 123901,
+    "variantCount": 132859
+  }
 }

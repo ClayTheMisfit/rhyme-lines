@@ -1,0 +1,7219 @@
+{
+  "reportVersion": "2.1.0",
+  "corpusVersion": "2.0.0",
+  "generatedAt": "2026-12-10T11:39:43.365Z",
+  "commitSha": "unknown",
+  "nodeVersion": "v22.23.5",
+  "methodology": {
+    "positiveTiers": [
+      "perfect",
+      "near",
+      "slant"
+    ],
+    "zeroDenominators": "Ratios with zero denominators are reported as 0; denominators are included.",
+    "unknownHandling": "Unknown dictionary entries and missing pronunciation indexes are not classifier rejections. Positive expected cases with unavailable pronunciation count as end-to-end false negatives; negative expected cases with unavailable pronunciation are reported separately and excluded from confusion counts.",
+    "exactTier": "Reported separately from binary detection; approximate/near/slant does not count as an exact perfect match.",
+    "suggestionNormalization": "Uses production normalizeToken before local dictionary lookup, matching queryRhymes.ts.",
+    "highlightNormalization": "Uses production getPronunciation and its own normalization path, which differs from suggestion normalization.",
+    "pronunciationProvenance": "Per-word resolver evidence retains every valid ARPAbet variant and source. Coverage separates dictionary word-list presence, usable pronunciation variants, and compatibility classification.",
+    "display": "Local query membership uses a Number.MAX_SAFE_INTEGER result limit but remains subject to production candidate-generation guardrails. UI truncation, provider merge, rendering, and overlay geometry are not measured."
+  },
+  "corpusCounts": {
+    "total": 85,
+    "scenarios": 10,
+    "scorable": 58,
+    "ambiguous": 11,
+    "unsupported": 16,
+    "invalidInput": 7
+  },
+  "engines": {
+    "highlighting": {
+      "fixtureCounts": {
+        "total": 85,
+        "eligible": 85,
+        "scorable": 58,
+        "ambiguous": 11,
+        "unsupported": 16
+      },
+      "classifierConditionalOnPronunciation": {
+        "scorableAndClassified": 57,
+        "confusion": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 10,
+          "tn": 11,
+          "precision": 1,
+          "recall": 0.782608695652174,
+          "f1": 0.878048780487805,
+          "accuracy": 0.8245614035087719,
+          "denominator": 57
+        },
+        "exactTierByExpectedQuality": {
+          "perfect": {
+            "evaluated": 37,
+            "exactMatches": 34,
+            "accuracy": 0.918918918918919
+          },
+          "near": {
+            "evaluated": 4,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "slant": {
+            "evaluated": 5,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "none": {
+            "evaluated": 11,
+            "exactMatches": 11,
+            "accuracy": 1
+          }
+        }
+      },
+      "endToEndDetection": {
+        "confusion": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 10,
+          "tn": 11,
+          "precision": 1,
+          "recall": 0.782608695652174,
+          "f1": 0.878048780487805,
+          "accuracy": 0.8245614035087719,
+          "denominator": 57
+        },
+        "unknownStatusCounts": {
+          "invalid-input": 1
+        },
+        "positiveExpectedWithUnavailablePronunciation": 0,
+        "negativeExpectedWithUnavailablePronunciation": 1,
+        "negativeUnavailableExcludedFromConfusion": true,
+        "note": "Measures decoration family formation with internal rhymes and stopwords enabled; user settings and browser overlay geometry are not measured."
+      },
+      "dictionaryCoverage": {
+        "uniqueNormalizedWords": 86,
+        "uniqueWordsEvaluated": 86,
+        "uniqueWordsFound": 83,
+        "uniqueWordCoverage": 0.9651162790697675,
+        "wordOccurrences": 115,
+        "wordOccurrencesEvaluated": 115,
+        "wordOccurrencesFound": 112,
+        "wordOccurrenceCoverage": 0.9739130434782609,
+        "usablePronunciation": {
+          "wordOccurrences": 113,
+          "wordOccurrenceCoverage": 0.9826086956521739,
+          "uniqueWords": 84,
+          "uniqueWordCoverage": 0.9767441860465116
+        },
+        "note": "Dictionary presence refers to a generated lexeme with validated pronunciation data; usable pronunciation may also come from an explicit override. Unavailable dictionary state is excluded from coverage denominators."
+      },
+      "pronunciationSources": {
+        "occurrenceCounts": {
+          "cmu": 108,
+          "override": 5,
+          "heuristic": 2
+        },
+        "totalOccurrences": 115,
+        "heuristicFallbackOccurrences": 2,
+        "heuristicFallbackFrequency": 0.017391304347826087
+      }
+    },
+    "suggestionClassifier": {
+      "fixtureCounts": {
+        "total": 85,
+        "eligible": 85,
+        "scorable": 58,
+        "ambiguous": 11,
+        "unsupported": 16
+      },
+      "classifierConditionalOnPronunciation": {
+        "scorableAndClassified": 53,
+        "confusion": {
+          "tp": 41,
+          "fp": 5,
+          "fn": 1,
+          "tn": 6,
+          "precision": 0.8913043478260869,
+          "recall": 0.9761904761904762,
+          "f1": 0.9318181818181818,
+          "accuracy": 0.8867924528301887,
+          "denominator": 53
+        },
+        "exactTierByExpectedQuality": {
+          "perfect": {
+            "evaluated": 34,
+            "exactMatches": 31,
+            "accuracy": 0.9117647058823529
+          },
+          "near": {
+            "evaluated": 4,
+            "exactMatches": 3,
+            "accuracy": 0.75
+          },
+          "slant": {
+            "evaluated": 4,
+            "exactMatches": 0,
+            "accuracy": 0
+          },
+          "none": {
+            "evaluated": 11,
+            "exactMatches": 6,
+            "accuracy": 0.5454545454545454
+          }
+        }
+      },
+      "endToEndDetection": {
+        "confusion": {
+          "tp": 39,
+          "fp": 3,
+          "fn": 5,
+          "tn": 8,
+          "precision": 0.9285714285714286,
+          "recall": 0.8863636363636364,
+          "f1": 0.9069767441860465,
+          "accuracy": 0.8545454545454545,
+          "denominator": 55
+        },
+        "unknownStatusCounts": {
+          "unknown-target": 1,
+          "unknown-both": 2,
+          "unknown-candidate": 1,
+          "invalid-input": 1
+        },
+        "positiveExpectedWithUnavailablePronunciation": 4,
+        "negativeExpectedWithUnavailablePronunciation": 1,
+        "negativeUnavailableExcludedFromConfusion": true,
+        "excludedFromQueryByReason": {
+          "self-candidate": 1,
+          "trivial-inflection": 1
+        },
+        "note": "Measures the local query through lexical filters with a Number.MAX_SAFE_INTEGER result limit; production candidate-generation guardrails still apply, before UI truncation/rendering."
+      },
+      "dictionaryCoverage": {
+        "uniqueNormalizedWords": 89,
+        "uniqueWordsEvaluated": 89,
+        "uniqueWordsFound": 84,
+        "uniqueWordCoverage": 0.9438202247191011,
+        "wordOccurrences": 115,
+        "wordOccurrencesEvaluated": 115,
+        "wordOccurrencesFound": 109,
+        "wordOccurrenceCoverage": 0.9478260869565217,
+        "usablePronunciation": null,
+        "note": "Found means the normalized token is present in the generated rhyme DB word list, not that it has usable pronunciation indexes."
+      },
+      "classificationAgreement": {
+        "compared": 53,
+        "count": 39,
+        "rate": 0.7358490566037735,
+        "note": "Binary classifier agreement only; ranking, truncation, and final UI display are not measured."
+      }
+    }
+  },
+  "pronunciationCoverage": {
+    "allFixtures": {
+      "totalTokenOccurrences": 170,
+      "normalizedWordOccurrences": 159,
+      "uniqueNormalizedWords": 118,
+      "dictionaryWordList": {
+        "evaluatedWordOccurrences": 159,
+        "foundWordOccurrences": 149,
+        "wordOccurrenceCoverage": 0.9371069182389937,
+        "evaluatedUniqueWords": 118,
+        "foundUniqueWords": 109,
+        "uniqueWordCoverage": 0.923728813559322
+      },
+      "usablePronunciation": {
+        "wordOccurrences": 150,
+        "wordOccurrenceCoverage": 0.9433962264150944,
+        "uniqueWords": 110,
+        "uniqueWordCoverage": 0.9322033898305084
+      }
+    },
+    "eligibleScorablePairs": {
+      "totalTokenOccurrences": 116,
+      "normalizedWordOccurrences": 115,
+      "uniqueNormalizedWords": 86,
+      "dictionaryWordList": {
+        "evaluatedWordOccurrences": 115,
+        "foundWordOccurrences": 112,
+        "wordOccurrenceCoverage": 0.9739130434782609,
+        "evaluatedUniqueWords": 86,
+        "foundUniqueWords": 83,
+        "uniqueWordCoverage": 0.9651162790697675
+      },
+      "usablePronunciation": {
+        "wordOccurrences": 113,
+        "wordOccurrenceCoverage": 0.9826086956521739,
+        "uniqueWords": 84,
+        "uniqueWordCoverage": 0.9767441860465116
+      }
+    },
+    "resolutionStatusOccurrences": {
+      "known": 129,
+      "ambiguous": 21,
+      "unknown": 9,
+      "invalid": 11
+    },
+    "pronunciationVariantSourceCounts": {
+      "cmudict": 166,
+      "override": 5
+    },
+    "note": "Coverage is measured against this curated corpus, not the English language. Eligible scorable pairs retain Section 01 fixture eligibility; dictionary presence, usable variants, and compatibility classification are separate measures."
+  },
+  "agreement": {
+    "evaluatedPairs": 53,
+    "binaryMatches": 39,
+    "rate": 0.7358490566037735
+  },
+  "fixtures": [
+    {
+      "id": "A-cat-bat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "bat"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "cat",
+            "matchedLexeme": "cat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cat:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "bat",
+            "matchedLexeme": "bat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:bat:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "bat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-night-light",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "night",
+          "light"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "night",
+            "matchedLexeme": "night",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:night:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "light",
+            "matchedLexeme": "light",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:light:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night",
+          "light"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-test-rest",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "test",
+          "rest"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-S-T",
+          "EH-S-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "test",
+            "matchedLexeme": "test",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:test:1",
+                "phones": [
+                  "T",
+                  "EH1",
+                  "S",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "rest",
+            "matchedLexeme": "rest",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:rest:1",
+                "phones": [
+                  "R",
+                  "EH1",
+                  "S",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "test",
+          "rest"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-moon-soon",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "soon"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "UW-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "moon",
+            "matchedLexeme": "moon",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:moon:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "soon",
+            "matchedLexeme": "soon",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:soon:1",
+                "phones": [
+                  "S",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "soon"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-glow-snow",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "glow",
+          "snow"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW",
+          "OW"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "glow",
+            "matchedLexeme": "glow",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:glow:1",
+                "phones": [
+                  "G",
+                  "L",
+                  "OW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "snow",
+            "matchedLexeme": "snow",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:snow:1",
+                "phones": [
+                  "S",
+                  "N",
+                  "OW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "glow",
+          "snow"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-stone-phone",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "stone",
+          "phone"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW-N",
+          "OW-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "stone",
+            "matchedLexeme": "stone",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:stone:1",
+                "phones": [
+                  "S",
+                  "T",
+                  "OW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "phone",
+            "matchedLexeme": "phone",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:phone:1",
+                "phones": [
+                  "F",
+                  "OW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "stone",
+          "phone"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-keep-deep",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "keep",
+          "deep"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "IY-P",
+          "IY-P"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "keep",
+            "matchedLexeme": "keep",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:keep:1",
+                "phones": [
+                  "K",
+                  "IY1",
+                  "P"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "deep",
+            "matchedLexeme": "deep",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:deep:1",
+                "phones": [
+                  "D",
+                  "IY1",
+                  "P"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "keep",
+          "deep"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-through-blue",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "through",
+          "blue"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UW",
+          "UW"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "through",
+            "matchedLexeme": "through",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:through:1",
+                "phones": [
+                  "TH",
+                  "R",
+                  "UW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "blue",
+            "matchedLexeme": "blue",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:blue:1",
+                "phones": [
+                  "B",
+                  "L",
+                  "UW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "through",
+          "blue"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-rain-reign",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rain",
+          "reign"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-N",
+          "EY-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "rain",
+            "matchedLexeme": "rain",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:rain:1",
+                "phones": [
+                  "R",
+                  "EY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "reign",
+            "matchedLexeme": "reign",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:reign:1",
+                "phones": [
+                  "R",
+                  "EY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "rain",
+          "reign"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A-write-right",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "write",
+          "right"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "write",
+            "matchedLexeme": "write",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:write:1",
+                "phones": [
+                  "R",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "right",
+            "matchedLexeme": "right",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:right:1",
+                "phones": [
+                  "R",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "write",
+          "right"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-time-fine",
+      "category": "near",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "fine"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "AY-NASAL"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "time",
+            "matchedLexeme": "time",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:time:1",
+                "phones": [
+                  "T",
+                  "AY1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "fine",
+            "matchedLexeme": "fine",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:fine:1",
+                "phones": [
+                  "F",
+                  "AY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:fine:2",
+                "phones": [
+                  "F",
+                  "IH1",
+                  "N",
+                  "AH0"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "fine"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-brain-flame",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "brain",
+          "flame"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-N",
+          "EY-M"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "brain",
+            "matchedLexeme": "brain",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:brain:1",
+                "phones": [
+                  "B",
+                  "R",
+                  "EY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "flame",
+            "matchedLexeme": "flame",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:flame:1",
+                "phones": [
+                  "F",
+                  "L",
+                  "EY1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "brain",
+          "flame"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-moon-room",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "room"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "UW-M"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "moon",
+            "matchedLexeme": "moon",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:moon:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "room",
+            "matchedLexeme": "room",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:room:1",
+                "phones": [
+                  "R",
+                  "UW1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "room"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-heart-dark",
+      "category": "near",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "heart",
+          "dark"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-R-T",
+          "AA-R-K"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "heart",
+            "matchedLexeme": "heart",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:heart:1",
+                "phones": [
+                  "HH",
+                  "AA1",
+                  "R",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "dark",
+            "matchedLexeme": "dark",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:dark:1",
+                "phones": [
+                  "D",
+                  "AA1",
+                  "R",
+                  "K"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "heart",
+          "dark"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-back-bag",
+      "category": "near",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "back",
+          "bag"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-K",
+          "AE-G"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "back",
+            "matchedLexeme": "back",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:back:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "K"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "bag",
+            "matchedLexeme": "bag",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:bag:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "G"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "back",
+          "bag"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-pocket-profit",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "pocket",
+          "profit"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-K-AH-T",
+          "AA-F-AH-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "pocket",
+            "matchedLexeme": "pocket",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pocket:1",
+                "phones": [
+                  "P",
+                  "AA1",
+                  "K",
+                  "AH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "profit",
+            "matchedLexeme": "profit",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:profit:1",
+                "phones": [
+                  "P",
+                  "R",
+                  "AA1",
+                  "F",
+                  "AH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:profit:2",
+                "phones": [
+                  "P",
+                  "R",
+                  "AA1",
+                  "F",
+                  "IH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "pocket",
+          "profit"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-pocket-market",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "pocket",
+          "market"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-K-AH-T",
+          "AA-R-K-AH-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "pocket",
+            "matchedLexeme": "pocket",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pocket:1",
+                "phones": [
+                  "P",
+                  "AA1",
+                  "K",
+                  "AH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "market",
+            "matchedLexeme": "market",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:market:1",
+                "phones": [
+                  "M",
+                  "AA1",
+                  "R",
+                  "K",
+                  "AH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:market:2",
+                "phones": [
+                  "M",
+                  "AA1",
+                  "R",
+                  "K",
+                  "IH0",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "pocket",
+          "market"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B-office-honest",
+      "category": "near",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "office",
+          "honest"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AO-F-IH-S",
+          "AA-N-AH-S-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "office",
+            "matchedLexeme": "office",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:office:1",
+                "phones": [
+                  "AO1",
+                  "F",
+                  "IH0",
+                  "S"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "honest",
+            "matchedLexeme": "honest",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:honest:1",
+                "phones": [
+                  "AA1",
+                  "N",
+                  "AH0",
+                  "S",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "office",
+          "honest"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-motion-ocean",
+      "category": "multisyllabic",
+      "expectedRelationship": "near",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "motion",
+          "ocean"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW-SH-AH-N",
+          "OW-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "motion",
+            "matchedLexeme": "motion",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:motion:1",
+                "phones": [
+                  "M",
+                  "OW1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "ocean",
+            "matchedLexeme": "ocean",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:ocean:1",
+                "phones": [
+                  "OW1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "motion",
+          "ocean"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-nation-station",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "nation",
+          "station"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-SH-AH-N",
+          "EY-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "nation",
+            "matchedLexeme": "nation",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:nation:1",
+                "phones": [
+                  "N",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "station",
+            "matchedLexeme": "station",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:station:1",
+                "phones": [
+                  "S",
+                  "T",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "nation",
+          "station"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-creation-relation",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "creation",
+          "relation"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-SH-AH-N",
+          "EY-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "creation",
+            "matchedLexeme": "creation",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:creation:1",
+                "phones": [
+                  "K",
+                  "R",
+                  "IY0",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "relation",
+            "matchedLexeme": "relation",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:relation:1",
+                "phones": [
+                  "R",
+                  "IY0",
+                  "L",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "creation",
+          "relation"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-emotion-devotion",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "emotion",
+          "devotion"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW-SH-AH-N",
+          "OW-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "emotion",
+            "matchedLexeme": "emotion",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:emotion:1",
+                "phones": [
+                  "IH0",
+                  "M",
+                  "OW1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:emotion:2",
+                "phones": [
+                  "IY1",
+                  "M",
+                  "OW2",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "devotion",
+            "matchedLexeme": "devotion",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:devotion:1",
+                "phones": [
+                  "D",
+                  "IH0",
+                  "V",
+                  "OW1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "emotion",
+          "devotion"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-connection-reflection",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "connection",
+          "reflection"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-K-SH-AH-N",
+          "EH-K-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "connection",
+            "matchedLexeme": "connection",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:connection:1",
+                "phones": [
+                  "K",
+                  "AH0",
+                  "N",
+                  "EH1",
+                  "K",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "reflection",
+            "matchedLexeme": "reflection",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:reflection:1",
+                "phones": [
+                  "R",
+                  "IH0",
+                  "F",
+                  "L",
+                  "EH1",
+                  "K",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "connection",
+          "reflection"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-rejection-protection",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rejection",
+          "protection"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-K-SH-AH-N",
+          "EH-K-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "rejection",
+            "matchedLexeme": "rejection",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:rejection:1",
+                "phones": [
+                  "R",
+                  "IH0",
+                  "JH",
+                  "EH1",
+                  "K",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:rejection:2",
+                "phones": [
+                  "R",
+                  "IY0",
+                  "JH",
+                  "EH1",
+                  "K",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "protection",
+            "matchedLexeme": "protection",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:protection:1",
+                "phones": [
+                  "P",
+                  "R",
+                  "AH0",
+                  "T",
+                  "EH1",
+                  "K",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "rejection",
+          "protection"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-illusion-confusion",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "illusion",
+          "confusion"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UW-ZH-AH-N",
+          "UW-ZH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "illusion",
+            "matchedLexeme": "illusion",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:illusion:1",
+                "phones": [
+                  "IH2",
+                  "L",
+                  "UW1",
+                  "ZH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "confusion",
+            "matchedLexeme": "confusion",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:confusion:1",
+                "phones": [
+                  "K",
+                  "AH0",
+                  "N",
+                  "F",
+                  "Y",
+                  "UW1",
+                  "ZH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 3,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "illusion",
+          "confusion"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "C-dedication-medication",
+      "category": "multisyllabic",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "dedication",
+          "medication"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-SH-AH-N",
+          "EY-SH-AH-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "dedication",
+            "matchedLexeme": "dedication",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:dedication:1",
+                "phones": [
+                  "D",
+                  "EH2",
+                  "D",
+                  "AH0",
+                  "K",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 4,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "medication",
+            "matchedLexeme": "medication",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:medication:1",
+                "phones": [
+                  "M",
+                  "EH2",
+                  "D",
+                  "AH0",
+                  "K",
+                  "EY1",
+                  "SH",
+                  "AH0",
+                  "N"
+                ],
+                "syllables": 4,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "dedication",
+          "medication"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-nightmare-night-air",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "nightmare",
+          "nightair"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-T-M-EH-R",
+          "air"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "nightmare",
+            "matchedLexeme": "nightmare",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:nightmare:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T",
+                  "M",
+                  "EH2",
+                  "R"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "unknown",
+            "normalized": "nightair",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "nightmare",
+          "nightair"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-mistake-missed-take",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "mistake",
+          "missedtake"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "EY-K",
+          "ak"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "mistake",
+            "matchedLexeme": "mistake",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mistake:1",
+                "phones": [
+                  "M",
+                  "IH0",
+                  "S",
+                  "T",
+                  "EY1",
+                  "K"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "unknown",
+            "normalized": "missedtake",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "mistake",
+          "missedtake"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-inside-in-stride",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "inside",
+          "instride"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-D",
+          "id"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "inside",
+            "matchedLexeme": "inside",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:inside:1",
+                "phones": [
+                  "IH2",
+                  "N",
+                  "S",
+                  "AY1",
+                  "D"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:inside:2",
+                "phones": [
+                  "IH1",
+                  "N",
+                  "S",
+                  "AY2",
+                  "D"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "unknown",
+            "normalized": "instride",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "inside",
+          "instride"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D-heartbreak-heartache",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "heartbreak",
+          "heartache"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-R-T-B-R-EY-K",
+          "AA-R-T-EY-K"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "heartbreak",
+            "matchedLexeme": "heartbreak",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:heartbreak:1",
+                "phones": [
+                  "HH",
+                  "AA1",
+                  "R",
+                  "T",
+                  "B",
+                  "R",
+                  "EY2",
+                  "K"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "heartache",
+            "matchedLexeme": "heartache",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:heartache:1",
+                "phones": [
+                  "HH",
+                  "AA1",
+                  "R",
+                  "T",
+                  "EY2",
+                  "K"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "heartbreak",
+          "heartache"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-love-move",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "love",
+          "move"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AH-V",
+          "UW-V"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "love",
+            "matchedLexeme": "love",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:love:1",
+                "phones": [
+                  "L",
+                  "AH1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "move",
+            "matchedLexeme": "move",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:move:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "love",
+          "move"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-cough-though",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cough",
+          "though"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-F",
+          "OW"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "cough",
+            "matchedLexeme": "cough",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cough:1",
+                "phones": [
+                  "K",
+                  "AA1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:cough:2",
+                "phones": [
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "though",
+            "matchedLexeme": "though",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:though:1",
+                "phones": [
+                  "DH",
+                  "OW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "cough",
+          "though"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-rough-through",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "rough",
+          "through"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AH-F",
+          "UW"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "rough",
+            "matchedLexeme": "rough",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:rough:1",
+                "phones": [
+                  "R",
+                  "AH1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "through",
+            "matchedLexeme": "through",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:through:1",
+                "phones": [
+                  "TH",
+                  "R",
+                  "UW1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "rough",
+          "through"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-good-food",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "good",
+          "food"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "UH-D",
+          "UW-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "good",
+            "matchedLexeme": "good",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:good:1",
+                "phones": [
+                  "G",
+                  "UH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:good:2",
+                "phones": [
+                  "G",
+                  "IH0",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "food",
+            "matchedLexeme": "food",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:food:1",
+                "phones": [
+                  "F",
+                  "UW1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "good",
+          "food"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-paid-said",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "paid",
+          "said"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EY-D",
+          "EH-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "paid",
+            "matchedLexeme": "paid",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:paid:1",
+                "phones": [
+                  "P",
+                  "EY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "said",
+            "matchedLexeme": "said",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:said:1",
+                "phones": [
+                  "S",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "paid",
+          "said"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-blood-flood",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "flood"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AH-D",
+          "AH-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "blood",
+            "matchedLexeme": "blood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:blood:1",
+                "phones": [
+                  "B",
+                  "L",
+                  "AH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "flood",
+            "matchedLexeme": "flood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:flood:1",
+                "phones": [
+                  "F",
+                  "L",
+                  "AH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "flood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-blood-mood",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AH-D",
+          "UW-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "blood",
+            "matchedLexeme": "blood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:blood:1",
+                "phones": [
+                  "B",
+                  "L",
+                  "AH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "mood",
+            "matchedLexeme": "mood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mood:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-height-weight",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "height",
+          "weight"
+        ],
+        "source": [
+          "override",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "EY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "height",
+            "matchedLexeme": "height",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "override:height",
+                "phones": [
+                  "HH",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "override"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "weight",
+            "matchedLexeme": "weight",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:weight:1",
+                "phones": [
+                  "W",
+                  "EY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "height",
+          "weight"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-happy-dry",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "happy",
+          "dry"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-P-IY",
+          "AY"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "happy",
+            "matchedLexeme": "happy",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:happy:1",
+                "phones": [
+                  "HH",
+                  "AE1",
+                  "P",
+                  "IY0"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "dry",
+            "matchedLexeme": "dry",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:dry:1",
+                "phones": [
+                  "D",
+                  "R",
+                  "AY1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "happy",
+          "dry"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-city-fly",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "city",
+          "fly"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "IH-T-IY",
+          "AY"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "city",
+            "matchedLexeme": "city",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:city:1",
+                "phones": [
+                  "S",
+                  "IH1",
+                  "T",
+                  "IY0"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "fly",
+            "matchedLexeme": "fly",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:fly:1",
+                "phones": [
+                  "F",
+                  "L",
+                  "AY1"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "city",
+          "fly"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E-pint-mint",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-N-T",
+          "IH-N-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "pint",
+            "matchedLexeme": "pint",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pint:1",
+                "phones": [
+                  "P",
+                  "AY1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "mint",
+            "matchedLexeme": "mint",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mint:1",
+                "phones": [
+                  "M",
+                  "IH1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-curly-night-possesive",
+      "category": "normalization",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Standard possessive suffix is pronounced /s/: nights /naɪts/ versus night /naɪt/. This does not assume apostrophe stripping preserves the spoken form.",
+      "highlight": {
+        "normalized": [
+          "night",
+          "night"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "night",
+            "matchedLexeme": "night",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:night:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "night",
+            "matchedLexeme": "night",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:night:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night’s",
+          "night"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-punctuation-case",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "height",
+          "light"
+        ],
+        "source": [
+          "override",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "height",
+            "matchedLexeme": "height",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "override:height",
+                "phones": [
+                  "HH",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "override"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "light",
+            "matchedLexeme": "light",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:light:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "height",
+          "light"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-curly-contraction",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "y'all",
+          "yall"
+        ],
+        "source": [
+          "cmu",
+          "override"
+        ],
+        "rhymeKeys": [
+          "AO-L",
+          "AO-L"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "y'all",
+            "matchedLexeme": "y'all",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:y'all:1",
+                "phones": [
+                  "Y",
+                  "AO2",
+                  "L"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "yall",
+            "matchedLexeme": "yall",
+            "dictionaryWordListPresent": false,
+            "variants": [
+              {
+                "id": "override:yall",
+                "phones": [
+                  "Y",
+                  "AO1",
+                  "L"
+                ],
+                "syllables": 1,
+                "source": "override"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "y’all",
+          "yall"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-goin-elision",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OY-N",
+          "OW-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "goin'",
+            "matchedLexeme": "goin",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:goin:1",
+                "phones": [
+                  "G",
+                  "OY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "going",
+            "matchedLexeme": "going",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:going:1",
+                "phones": [
+                  "G",
+                  "OW1",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:going:2",
+                "phones": [
+                  "G",
+                  "OW1",
+                  "IH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-runnin-elision",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "runnin'",
+          "running"
+        ],
+        "source": [
+          "heuristic",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "AH-N-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "unknown",
+            "normalized": "runnin'",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "known",
+            "normalized": "running",
+            "matchedLexeme": "running",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:running:1",
+                "phones": [
+                  "R",
+                  "AH1",
+                  "N",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "runnin",
+          "running"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-wind-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "wind",
+          "twind"
+        ],
+        "source": [
+          "cmu",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "AY-N-D",
+          "ind"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "wind",
+            "matchedLexeme": "wind",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:wind:1",
+                "phones": [
+                  "W",
+                  "AY1",
+                  "N",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:wind:2",
+                "phones": [
+                  "W",
+                  "IH1",
+                  "N",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "unknown",
+            "normalized": "twind",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "wind",
+          "twind"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-read-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-D",
+          "IY-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "read",
+            "matchedLexeme": "read",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:read:1",
+                "phones": [
+                  "R",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:read:2",
+                "phones": [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "reed",
+            "matchedLexeme": "reed",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:reed:1",
+                "phones": [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-lead-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "none",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "lead",
+          "need"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-D",
+          "IY-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "lead",
+            "matchedLexeme": "lead",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:lead:1",
+                "phones": [
+                  "L",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:lead:2",
+                "phones": [
+                  "L",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "need",
+            "matchedLexeme": "need",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:need:1",
+                "phones": [
+                  "N",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "lead",
+          "need"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F-live-ambiguous",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "ambiguous",
+      "highlight": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-V",
+          "IH-V"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "live",
+            "matchedLexeme": "live",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:live:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:live:2",
+                "phones": [
+                  "L",
+                  "IH1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "give",
+            "matchedLexeme": "give",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:give:1",
+                "phones": [
+                  "G",
+                  "IH1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-cat-hat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "hat"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "cat",
+            "matchedLexeme": "cat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cat:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "hat",
+            "matchedLexeme": "hat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:hat:1",
+                "phones": [
+                  "HH",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "hat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-hat-bat",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "hat",
+          "bat"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "hat",
+            "matchedLexeme": "hat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:hat:1",
+                "phones": [
+                  "HH",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "bat",
+            "matchedLexeme": "bat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:bat:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "hat",
+          "bat"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-night-sight",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "night",
+          "sight"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "night",
+            "matchedLexeme": "night",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:night:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "sight",
+            "matchedLexeme": "sight",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:sight:1",
+                "phones": [
+                  "S",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "night",
+          "sight"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-time-rhyme",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "rhyme"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "AY-NASAL"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "time",
+            "matchedLexeme": "time",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:time:1",
+                "phones": [
+                  "T",
+                  "AY1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "rhyme",
+            "matchedLexeme": "rhyme",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:rhyme:1",
+                "phones": [
+                  "R",
+                  "AY1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "rhyme"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-stone-alone",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "stone",
+          "alone"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW-N",
+          "OW-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "stone",
+            "matchedLexeme": "stone",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:stone:1",
+                "phones": [
+                  "S",
+                  "T",
+                  "OW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "alone",
+            "matchedLexeme": "alone",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:alone:1",
+                "phones": [
+                  "AH0",
+                  "L",
+                  "OW1",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "stone",
+          "alone"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-moon-tune",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "General American pronunciation of tune with /uː/.",
+      "highlight": {
+        "normalized": [
+          "moon",
+          "tune"
+        ],
+        "source": [
+          "cmu",
+          "override"
+        ],
+        "rhymeKeys": [
+          "UW-N",
+          "UW-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "moon",
+            "matchedLexeme": "moon",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:moon:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "tune",
+            "matchedLexeme": "tune",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "override:tune",
+                "phones": [
+                  "T",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "override"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "moon",
+          "tune"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "A2-sing-ring",
+      "category": "perfect",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "sing",
+          "ring"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "IH-NG",
+          "IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "sing",
+            "matchedLexeme": "sing",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:sing:1",
+                "phones": [
+                  "S",
+                  "IH1",
+                  "NG"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "ring",
+            "matchedLexeme": "ring",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:ring:1",
+                "phones": [
+                  "R",
+                  "IH1",
+                  "NG"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "sing",
+          "ring"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-back-pack",
+      "category": "near",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "back",
+          "pack"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-K",
+          "AE-K"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "back",
+            "matchedLexeme": "back",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:back:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "K"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "pack",
+            "matchedLexeme": "pack",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pack:1",
+                "phones": [
+                  "P",
+                  "AE1",
+                  "K"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "back",
+          "pack"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-light-life",
+      "category": "slant",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "light",
+          "life"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-F"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "light",
+            "matchedLexeme": "light",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:light:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "life",
+            "matchedLexeme": "life",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:life:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "light",
+          "life"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "B2-time-tune",
+      "category": "slant",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "time",
+          "tune"
+        ],
+        "source": [
+          "cmu",
+          "override"
+        ],
+        "rhymeKeys": [
+          "AY-NASAL",
+          "UW-N"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "time",
+            "matchedLexeme": "time",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:time:1",
+                "phones": [
+                  "T",
+                  "AY1",
+                  "M"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "tune",
+            "matchedLexeme": "tune",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "override:tune",
+                "phones": [
+                  "T",
+                  "UW1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "override"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "time",
+          "tune"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-daylight-stay-bright",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "daylight",
+          ""
+        ],
+        "source": [
+          "cmu",
+          "none"
+        ],
+        "rhymeKeys": [
+          "EY-L-AY-T",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "daylight",
+            "matchedLexeme": "daylight",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:daylight:1",
+                "phones": [
+                  "D",
+                  "EY1",
+                  "L",
+                  "AY2",
+                  "T"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "candidate"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "daylight",
+          "stay bright"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-last-chance-fast-dance",
+      "category": "phrase",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "",
+          ""
+        ],
+        "source": [
+          "none",
+          "none"
+        ],
+        "rhymeKeys": [
+          "",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "both"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "last chance",
+          "fast dance"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-cold-nights-old-lights",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "",
+          ""
+        ],
+        "source": [
+          "none",
+          "none"
+        ],
+        "rhymeKeys": [
+          "",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "both"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "cold nights",
+          "old lights"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-deep-sleep-secrets-keep",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "",
+          ""
+        ],
+        "source": [
+          "none",
+          "none"
+        ],
+        "rhymeKeys": [
+          "",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "both"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "deep sleep",
+          "secrets i keep"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "D2-mistake-missed-take-spaces",
+      "category": "phrase",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "highlight": {
+        "normalized": [
+          "mistake",
+          ""
+        ],
+        "source": [
+          "cmu",
+          "none"
+        ],
+        "rhymeKeys": [
+          "EY-K",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "mistake",
+            "matchedLexeme": "mistake",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mistake:1",
+                "phones": [
+                  "M",
+                  "IH0",
+                  "S",
+                  "T",
+                  "EY1",
+                  "K"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "candidate"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "mistake",
+          "missed take"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-blood-mood-spelling",
+      "category": "false-positive",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AH-D",
+          "UW-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "blood",
+            "matchedLexeme": "blood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:blood:1",
+                "phones": [
+                  "B",
+                  "L",
+                  "AH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "mood",
+            "matchedLexeme": "mood",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mood:1",
+                "phones": [
+                  "M",
+                  "UW1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "blood",
+          "mood"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": false,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-pint-mint",
+      "category": "false-positive",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "General American pronunciation of pint with /aɪ/.",
+      "highlight": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-N-T",
+          "IH-N-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "pint",
+            "matchedLexeme": "pint",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pint:1",
+                "phones": [
+                  "P",
+                  "AY1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "mint",
+            "matchedLexeme": "mint",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:mint:1",
+                "phones": [
+                  "M",
+                  "IH1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "pint",
+          "mint"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "slant"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "E2-cough-off",
+      "category": "false-positive",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cough",
+          "off"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AA-F",
+          "AO-F"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "cough",
+            "matchedLexeme": "cough",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cough:1",
+                "phones": [
+                  "K",
+                  "AA1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:cough:2",
+                "phones": [
+                  "K",
+                  "AO1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "off",
+            "matchedLexeme": "off",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:off:1",
+                "phones": [
+                  "AO1",
+                  "F"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "cough",
+          "off"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-night-ascii-possessive",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Both are pronounced /naɪts/; this is a spelling/normalization equality case, not a possessive-to-base-word equivalence.",
+      "highlight": {
+        "normalized": [
+          "night",
+          "nights"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-T",
+          "AY-T-S"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "night",
+            "matchedLexeme": "night",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:night:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "nights",
+            "matchedLexeme": "nights",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:nights:1",
+                "phones": [
+                  "N",
+                  "AY1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "night's",
+          "nights"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-yall-ascii-curly",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Both use the same colloquial pronunciation.",
+      "highlight": {
+        "normalized": [
+          "y'all",
+          "y'all"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AO-L",
+          "AO-L"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "y'all",
+            "matchedLexeme": "y'all",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:y'all:1",
+                "phones": [
+                  "Y",
+                  "AO2",
+                  "L"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "y'all",
+            "matchedLexeme": "y'all",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:y'all:1",
+                "phones": [
+                  "Y",
+                  "AO2",
+                  "L"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "y'all",
+          "y’all"
+        ],
+        "dictionaryKnown": [
+          true,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-candidate"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-its-contraction-homophone",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "it's",
+          "its"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "IH-T-S",
+          "IH-T-S"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "it's",
+            "matchedLexeme": "it's",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:it's:1",
+                "phones": [
+                  "IH1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:it's:2",
+                "phones": [
+                  "IH0",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "its",
+            "matchedLexeme": "its",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:its:1",
+                "phones": [
+                  "IH1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:its:2",
+                "phones": [
+                  "IH0",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "it's",
+          "its"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "self-candidate",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cant-contraction",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Same pronunciation in the specified dialect; meaning differs.",
+      "highlight": {
+        "normalized": [
+          "can't",
+          "cant"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-N-T",
+          "AE-N-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "can't",
+            "matchedLexeme": "can't",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:can't:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "cant",
+            "matchedLexeme": "cant",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cant:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "N",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "can't",
+          "cant"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cats-bats-plural",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cats",
+          "bats"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T-S",
+          "AE-T-S"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "cats",
+            "matchedLexeme": "cats",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cats:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "bats",
+            "matchedLexeme": "bats",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:bats:1",
+                "phones": [
+                  "B",
+                  "AE1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "cats",
+          "bats"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": true,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-cat-cats-suffix",
+      "category": "normalization",
+      "expectedRelationship": "slant",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "cat",
+          "cats"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AE-T",
+          "AE-T-S"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "cat",
+            "matchedLexeme": "cat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cat:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "cats",
+            "matchedLexeme": "cats",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cats:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T",
+                  "S"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "cat",
+          "cats"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "trivial-inflection",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-hyphenated-compound",
+      "category": "normalization",
+      "expectedRelationship": "near",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Phrase segmentation and stress vary; exploratory only.",
+      "highlight": {
+        "normalized": [
+          "",
+          ""
+        ],
+        "source": [
+          "none",
+          "none"
+        ],
+        "rhymeKeys": [
+          "",
+          ""
+        ],
+        "pronunciations": [
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "both"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "mother-in-law",
+          "another in law"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-goin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OY-N",
+          "OW-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "goin'",
+            "matchedLexeme": "goin",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:goin:1",
+                "phones": [
+                  "G",
+                  "OY1",
+                  "N"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "ambiguous",
+            "normalized": "going",
+            "matchedLexeme": "going",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:going:1",
+                "phones": [
+                  "G",
+                  "OW1",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:going:2",
+                "phones": [
+                  "G",
+                  "OW1",
+                  "IH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "goin",
+          "going"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-runnin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "runnin'",
+          "running"
+        ],
+        "source": [
+          "heuristic",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "AH-N-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "unknown",
+            "normalized": "runnin'",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "known",
+            "normalized": "running",
+            "matchedLexeme": "running",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:running:1",
+                "phones": [
+                  "R",
+                  "AH1",
+                  "N",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "runnin",
+          "running"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-feelin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "feelin'",
+          "feeling"
+        ],
+        "source": [
+          "heuristic",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "in'",
+          "IY-L-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "unknown",
+            "normalized": "feelin'",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "known",
+            "normalized": "feeling",
+            "matchedLexeme": "feeling",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:feeling:1",
+                "phones": [
+                  "F",
+                  "IY1",
+                  "L",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "feelin",
+          "feeling"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "unknown-target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-lovin-elision",
+      "category": "normalization",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "unsupported",
+      "pronunciationAssumption": "Performance-dependent elision; no fixed pronunciation assumed.",
+      "highlight": {
+        "normalized": [
+          "lovin",
+          "loving"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "OW-V-IH-N",
+          "AH-V-IH-NG"
+        ],
+        "pronunciations": [
+          {
+            "status": "known",
+            "normalized": "lovin'",
+            "matchedLexeme": "lovin",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:lovin:1",
+                "phones": [
+                  "L",
+                  "OW1",
+                  "V",
+                  "IH0",
+                  "N"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "loving",
+            "matchedLexeme": "loving",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:loving:1",
+                "phones": [
+                  "L",
+                  "AH1",
+                  "V",
+                  "IH0",
+                  "NG"
+                ],
+                "syllables": 2,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "lovin",
+          "loving"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "near"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-unknown-invented",
+      "category": "unknown",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "scorable",
+      "pronunciationAssumption": "Invented-word diagnostic assumes both are pronounced /ɔrp/ with differing onsets.",
+      "highlight": {
+        "normalized": [
+          "florp",
+          "glorp"
+        ],
+        "source": [
+          "heuristic",
+          "heuristic"
+        ],
+        "rhymeKeys": [
+          "orp",
+          "orp"
+        ],
+        "pronunciations": [
+          {
+            "status": "unknown",
+            "normalized": "florp",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "unknown",
+            "normalized": "glorp",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "florp",
+          "glorp"
+        ],
+        "dictionaryKnown": [
+          false,
+          false
+        ],
+        "outcome": {
+          "status": "unknown-both"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-invalid-empty",
+      "category": "invalid",
+      "expectedRelationship": "none",
+      "fixtureStatus": "scorable",
+      "highlight": {
+        "normalized": [
+          "",
+          "cat"
+        ],
+        "source": [
+          "none",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "",
+          "AE-T"
+        ],
+        "pronunciations": [
+          {
+            "status": "invalid",
+            "normalized": "",
+            "matchedLexeme": null,
+            "dictionaryWordListPresent": false,
+            "variants": []
+          },
+          {
+            "status": "known",
+            "normalized": "cat",
+            "matchedLexeme": "cat",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:cat:1",
+                "phones": [
+                  "K",
+                  "AE1",
+                  "T"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "target"
+        },
+        "decorationFamilyFormed": null
+      },
+      "suggestion": {
+        "normalized": [
+          "",
+          "cat"
+        ],
+        "dictionaryKnown": [
+          false,
+          true
+        ],
+        "outcome": {
+          "status": "invalid-input",
+          "side": "target"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-wind-long-short",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "wind may be /wɪnd/ or /waɪnd/ depending on syntax.",
+      "highlight": {
+        "normalized": [
+          "wind",
+          "pinned"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-N-D",
+          "IH-N-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "wind",
+            "matchedLexeme": "wind",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:wind:1",
+                "phones": [
+                  "W",
+                  "AY1",
+                  "N",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:wind:2",
+                "phones": [
+                  "W",
+                  "IH1",
+                  "N",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "pinned",
+            "matchedLexeme": "pinned",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:pinned:1",
+                "phones": [
+                  "P",
+                  "IH1",
+                  "N",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "wind",
+          "pinned"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-read-present-past",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "Past-tense read rhymes with reed; present-tense read does not.",
+      "highlight": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-D",
+          "IY-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "read",
+            "matchedLexeme": "read",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:read:1",
+                "phones": [
+                  "R",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:read:2",
+                "phones": [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "reed",
+            "matchedLexeme": "reed",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:reed:1",
+                "phones": [
+                  "R",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "read",
+          "reed"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-lead-metal-verb",
+      "category": "ambiguous",
+      "expectedRelationship": "perfect",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "Lead as a metal rhymes with red; lead as a verb does not.",
+      "highlight": {
+        "normalized": [
+          "lead",
+          "red"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "EH-D",
+          "EH-D"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "lead",
+            "matchedLexeme": "lead",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:lead:1",
+                "phones": [
+                  "L",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:lead:2",
+                "phones": [
+                  "L",
+                  "IY1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "red",
+            "matchedLexeme": "red",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:red:1",
+                "phones": [
+                  "R",
+                  "EH1",
+                  "D"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "decorationFamilyFormed": true
+      },
+      "suggestion": {
+        "normalized": [
+          "lead",
+          "red"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    },
+    {
+      "id": "F2-live-verb-adjective",
+      "category": "ambiguous",
+      "expectedRelationship": "near",
+      "fixtureStatus": "ambiguous",
+      "pronunciationAssumption": "live may be /lɪv/ or /laɪv/ depending on part of speech.",
+      "highlight": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "source": [
+          "cmu",
+          "cmu"
+        ],
+        "rhymeKeys": [
+          "AY-V",
+          "IH-V"
+        ],
+        "pronunciations": [
+          {
+            "status": "ambiguous",
+            "normalized": "live",
+            "matchedLexeme": "live",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:live:1",
+                "phones": [
+                  "L",
+                  "AY1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              },
+              {
+                "id": "cmudict:live:2",
+                "phones": [
+                  "L",
+                  "IH1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          },
+          {
+            "status": "known",
+            "normalized": "give",
+            "matchedLexeme": "give",
+            "dictionaryWordListPresent": true,
+            "variants": [
+              {
+                "id": "cmudict:give:1",
+                "phones": [
+                  "G",
+                  "IH1",
+                  "V"
+                ],
+                "syllables": 1,
+                "source": "cmudict"
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "none"
+        },
+        "decorationFamilyFormed": false
+      },
+      "suggestion": {
+        "normalized": [
+          "live",
+          "give"
+        ],
+        "dictionaryKnown": [
+          true,
+          true
+        ],
+        "outcome": {
+          "status": "classified",
+          "quality": "perfect"
+        },
+        "queryEligibility": "eligible",
+        "localQueryCandidateFound": null,
+        "uiDisplay": "not-measured"
+      }
+    }
+  ]
+}

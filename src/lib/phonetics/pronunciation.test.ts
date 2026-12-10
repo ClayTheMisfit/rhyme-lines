@@ -1,5 +1,25 @@
+/** @jest-environment node */
+
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from '@jest/globals'
-import { computeRhymeKey, getLookupCandidates, getPronunciation, normalizeApostrophes } from '@/lib/phonetics/pronunciation'
+import {
+  computeRhymeKey,
+  getLookupCandidates,
+  getPronunciation,
+  getPronunciationData,
+  normalizeApostrophes,
+} from '@/lib/phonetics/pronunciation'
+import {
+  installPronunciationData,
+  PRONUNCIATION_DATA_FILENAME,
+} from '@/lib/phonetics/pronunciationData'
+import { clearPronunciationCache, resolvePronunciation } from '@/lib/phonetics/pronunciation'
+
+beforeAll(() => {
+  const assetPath = path.join(process.cwd(), 'public', 'rhyme-db', PRONUNCIATION_DATA_FILENAME)
+  installPronunciationData(fs.readFileSync(assetPath))
+})
 
 describe('getPronunciation', () => {
   it('returns expected syllable counts for regression words', () => {
@@ -82,11 +102,85 @@ describe('getPronunciation', () => {
     expect(getPronunciation('cat').source).toBe('cmu')
   })
 
+  it('retains heteronym variants and uses the canonical first variant for the legacy key', () => {
+    const resolution = resolvePronunciation('read')
+    expect(resolution.status).toBe('ambiguous')
+    if (resolution.status !== 'ambiguous') throw new Error('Expected ambiguous pronunciation')
+    expect(resolution.variants.map(({ phones }) => phones.join(' '))).toEqual([
+      'R EH1 D',
+      'R IY1 D',
+    ])
+    expect(resolution.variants.every(({ source }) => source === 'cmudict')).toBe(true)
+    expect(getPronunciation('read').rhymeKey).toBe(computeRhymeKey(resolution.variants[0]!.phones))
+  })
+
+  it('uses the minimum supported syllable count across variants for the legacy count', () => {
+    const resolution = resolvePronunciation('ab')
+    expect(resolution.status).toBe('ambiguous')
+    if (resolution.status !== 'ambiguous') throw new Error('Expected alternate syllable counts')
+    expect(resolution.variants.map(({ syllables }) => syllables)).toEqual([1, 2])
+    expect(getPronunciation('ab').syllables).toBe(1)
+  })
+
+  it('uses dictionary-backed keys for required phonetic rhyme pairs', () => {
+    for (const [left, right] of [
+      ['through', 'blue'],
+      ['rain', 'reign'],
+      ['write', 'right'],
+      ['light', 'night'],
+      ['moon', 'soon'],
+      ['stone', 'phone'],
+      ['glow', 'snow'],
+    ]) {
+      const leftPronunciation = getPronunciation(left)
+      const rightPronunciation = getPronunciation(right)
+      expect(leftPronunciation.source).toBe('cmu')
+      expect(rightPronunciation.source).toBe('cmu')
+      expect(leftPronunciation.rhymeKey).toBe(rightPronunciation.rhymeKey)
+    }
+  })
+
+  it('keeps pronunciation-backed spelling traps distinct', () => {
+    for (const [left, right] of [
+      ['love', 'move'],
+      ['cough', 'though'],
+      ['rough', 'through'],
+      ['good', 'food'],
+      ['paid', 'said'],
+      ['height', 'weight'],
+      ['fly', 'happy'],
+      ['city', 'my'],
+    ]) {
+      expect(getPronunciation(left).rhymeKey).not.toBe(getPronunciation(right).rhymeKey)
+    }
+  })
+
   it('uses override source for known overrides', () => {
     expect(getPronunciation('height').source).toBe('override')
     expect(getPronunciation('resign').source).toBe('override')
     expect(getPronunciation('line').source).toBe('override')
     expect(getPronunciation('tune').source).toBe('override')
+  })
+
+  it('keeps CMUdict alternates alongside explicit overrides', () => {
+    const resign = resolvePronunciation('resign')
+    expect(resign.status).toBe('ambiguous')
+    if (resign.status !== 'ambiguous') throw new Error('Expected retained CMUdict alternates')
+    expect(resign.variants.map(({ source }) => source)).toEqual([
+      'override',
+      'cmudict',
+      'cmudict',
+    ])
+    expect(resolvePronunciation('y’all')).toMatchObject({
+      status: 'known',
+      matchedLexeme: "y'all",
+      variants: [{ source: 'cmudict' }],
+    })
+    expect(resolvePronunciation('yall')).toMatchObject({
+      status: 'known',
+      matchedLexeme: 'yall',
+      variants: [{ source: 'override' }],
+    })
   })
 
   it('unifies possessives with base pronunciations for syllables and rhyme keys', () => {
@@ -144,6 +238,22 @@ describe('getPronunciation', () => {
     expect(getPronunciation('height’s').syllables).toBe(1)
     expect(getPronunciation('night’s').rhymeKey).toBe(getPronunciation('night').rhymeKey)
     expect(getPronunciation('height’s').rhymeKey).toBe(getPronunciation('height').rhymeKey)
+  })
+
+  it('keeps possessive and apostrophe lookup independent of cache insertion order', () => {
+    clearPronunciationCache()
+    const possessiveFirst = getPronunciation("night's")
+    const baseAfterPossessive = getPronunciation('night')
+    const curlyAfterBase = getPronunciation('night’s')
+
+    expect(possessiveFirst.rhymeKey).toBe(baseAfterPossessive.rhymeKey)
+    expect(curlyAfterBase.rhymeKey).toBe(baseAfterPossessive.rhymeKey)
+    expect(resolvePronunciation("night's")).toMatchObject({ matchedLexeme: 'night' })
+
+    clearPronunciationCache()
+    const baseFirst = getPronunciation('night')
+    const possessiveAfterBase = getPronunciation("night's")
+    expect(baseFirst.rhymeKey).toBe(possessiveAfterBase.rhymeKey)
   })
 
   it("treats y’all like yall with one syllable", () => {
@@ -216,6 +326,17 @@ describe('getPronunciation', () => {
     overrideFirst.phones.push('ZZ')
     const overrideSecond = getPronunciation('height')
     expect(overrideSecond.phones).toEqual(['HH', 'AY1', 'T'])
+  })
+
+  it('shares frozen pronunciation data with read-only consumers', () => {
+    const first = getPronunciationData('fine')
+    const second = getPronunciationData('fine')
+
+    expect(first).toBe(second)
+    expect(Object.isFrozen(first)).toBe(true)
+    expect(Object.isFrozen(first.phones)).toBe(true)
+    expect(first.phones).toEqual(['F', 'AY1', 'N'])
+    expect(getPronunciation('fine').phones).not.toBe(first.phones)
   })
 
   it('normalizes curly apostrophes', () => {

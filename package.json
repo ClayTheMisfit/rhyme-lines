@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run build:rhyme-db && next dev --turbopack",
-    "build": "npm run build:rhyme-db && next build",
+    "build": "npm run vercel-build",
     "build:rhyme-db": "tsx scripts/build-rhyme-db-v2.ts",
     "vercel-build": "npm run build:rhyme-db && node scripts/check-rhyme-db.mjs && next build",
     "start": "next start",

@@ -1,7 +1,12 @@
 import type { RhymeDbV1, RhymeIndex } from '@/lib/rhyme-db/buildRhymeDb'
 import { classifyIndexedRhymeQuality, type RhymeQuality } from '@/lib/rhyme/rhymeQuality'
 import { normalizeToken } from '@/lib/rhyme-db/normalizeToken'
-import { getPronunciation } from '@/lib/phonetics/pronunciation'
+import {
+  getPronunciation,
+  resolvePronunciation,
+  type PronunciationResolution,
+} from '@/lib/phonetics/pronunciation'
+import { getPronunciationAssetEntry } from '@/lib/phonetics/pronunciationData'
 import { getRhymesForToken, type RhymeDbRuntime } from '@/lib/rhyme-db/queryRhymes'
 import { buildRhymeDecorations } from '@/lib/rhyme/rhymeDecorations'
 
@@ -34,6 +39,19 @@ export type RelationshipOutcome =
   | { status: 'unknown-both' }
   | { status: 'unknown-pronunciation'; side: 'target' | 'candidate' | 'both' }
 
+export type PronunciationEvidence = {
+  status: PronunciationResolution['status']
+  normalized: string
+  matchedLexeme: string | null
+  dictionaryWordListPresent: boolean | null
+  variants: Array<{
+    id: string
+    phones: string[]
+    syllables: number
+    source: 'cmudict' | 'override'
+  }>
+}
+
 export type EvaluationRow = {
   id: string
   category: string
@@ -44,6 +62,7 @@ export type EvaluationRow = {
     normalized: [string, string]
     source: [string, string]
     rhymeKeys: [string, string]
+    pronunciations: [PronunciationEvidence, PronunciationEvidence]
     outcome: RelationshipOutcome
     decorationFamilyFormed: boolean | null
   }
@@ -204,7 +223,34 @@ export const classifySuggestionPair = (
   }
 }
 
+const getPronunciationEvidence = (token: string): PronunciationEvidence => {
+  const resolution = resolvePronunciation(token)
+  const matchedLexeme = 'matchedLexeme' in resolution ? resolution.matchedLexeme : null
+  const dictionaryWordListPresent = resolution.dictionaryStatus !== 'ready'
+    ? null
+    : matchedLexeme
+      ? getPronunciationAssetEntry(matchedLexeme) !== undefined
+      : false
+
+  return {
+    status: resolution.status,
+    normalized: resolution.normalized,
+    matchedLexeme,
+    dictionaryWordListPresent,
+    variants: resolution.variants.map(({ id, phones, syllables, source }) => ({
+      id,
+      phones: [...phones],
+      syllables,
+      source,
+    })),
+  }
+}
+
 export const classifyHighlightPair = (left: string, right: string) => {
+  const pronunciations = [
+    getPronunciationEvidence(left),
+    getPronunciationEvidence(right),
+  ] as [PronunciationEvidence, PronunciationEvidence]
   const leftPronunciation = getPronunciation(left)
   const rightPronunciation = getPronunciation(right)
   const normalized: [string, string] = [leftPronunciation.normalized, rightPronunciation.normalized]
@@ -237,6 +283,7 @@ export const classifyHighlightPair = (left: string, right: string) => {
     normalized,
     source: [leftPronunciation.source, rightPronunciation.source] as [string, string],
     rhymeKeys: [leftPronunciation.rhymeKey, rightPronunciation.rhymeKey] as [string, string],
+    pronunciations,
     outcome,
     decorationFamilyFormed: outcome.status === 'invalid-input' ? null : decorationFamilyFormed,
   }
@@ -301,6 +348,75 @@ const outcomeOf = (row: EvaluationRow, engine: 'highlight' | 'suggestion') =>
 
 const normalizedOf = (row: EvaluationRow, engine: 'highlight' | 'suggestion') =>
   engine === 'highlight' ? row.highlight.normalized : row.suggestion.normalized
+
+const summarizePronunciationCoverage = (fixtures: RhymeFixture[], rows: EvaluationRow[]) => {
+  const summarizeScope = (scopedRows: EvaluationRow[]) => {
+    const records = scopedRows.flatMap((row) => row.highlight.pronunciations)
+    const normalized = records.filter(({ normalized }) => normalized)
+    const unique = new Map<string, boolean | null>()
+    for (const pronunciation of normalized) {
+      const current = unique.get(pronunciation.normalized)
+      const present = pronunciation.dictionaryWordListPresent
+      if (present === true || !unique.has(pronunciation.normalized)) {
+        unique.set(pronunciation.normalized, present)
+      } else if (present === false && current === null) {
+        unique.set(pronunciation.normalized, false)
+      }
+    }
+
+    const dictionaryOccurrences = normalized.filter(
+      ({ dictionaryWordListPresent }) => dictionaryWordListPresent !== null,
+    )
+    const dictionaryUnique = [...unique.values()].filter((value) => value !== null)
+    const foundOccurrences = dictionaryOccurrences.filter(
+      ({ dictionaryWordListPresent }) => dictionaryWordListPresent === true,
+    ).length
+    const foundUnique = [...unique.values()].filter((value) => value === true).length
+    const usableOccurrences = normalized.filter(({ variants }) => variants.length > 0)
+    const usableUnique = new Set(usableOccurrences.map(({ normalized }) => normalized)).size
+
+    return {
+      totalTokenOccurrences: records.length,
+      normalizedWordOccurrences: normalized.length,
+      uniqueNormalizedWords: unique.size,
+      dictionaryWordList: {
+        evaluatedWordOccurrences: dictionaryOccurrences.length,
+        foundWordOccurrences: foundOccurrences,
+        wordOccurrenceCoverage: ratio(foundOccurrences, dictionaryOccurrences.length),
+        evaluatedUniqueWords: dictionaryUnique.length,
+        foundUniqueWords: foundUnique,
+        uniqueWordCoverage: ratio(foundUnique, dictionaryUnique.length),
+      },
+      usablePronunciation: {
+        wordOccurrences: usableOccurrences.length,
+        wordOccurrenceCoverage: ratio(usableOccurrences.length, normalized.length),
+        uniqueWords: usableUnique,
+        uniqueWordCoverage: ratio(usableUnique, unique.size),
+      },
+    }
+  }
+
+  const allRecords = rows.flatMap((row) => row.highlight.pronunciations)
+  const resolutionStatusOccurrences: Record<string, number> = {}
+  const pronunciationVariantSourceCounts: Record<string, number> = {}
+  for (const pronunciation of allRecords) {
+    resolutionStatusOccurrences[pronunciation.status] =
+      (resolutionStatusOccurrences[pronunciation.status] ?? 0) + 1
+    for (const variant of pronunciation.variants) {
+      pronunciationVariantSourceCounts[variant.source] =
+        (pronunciationVariantSourceCounts[variant.source] ?? 0) + 1
+    }
+  }
+
+  const scorableRows = rows.filter((_, index) => fixtures[index]?.status === 'scorable')
+  return {
+    allFixtures: summarizeScope(rows),
+    eligibleScorablePairs: summarizeScope(scorableRows),
+    resolutionStatusOccurrences,
+    pronunciationVariantSourceCounts,
+    note: 'Coverage is measured against this curated corpus, not the English language. Eligible scorable pairs retain Section 01 fixture eligibility; dictionary presence, usable variants, and compatibility classification are separate measures.',
+  }
+}
 
 export const collectEngineMetrics = (fixtures: RhymeFixture[], rows: EvaluationRow[], engine: 'highlight' | 'suggestion') => {
   const scorable = fixtures.flatMap((fixture, index) =>
@@ -385,6 +501,9 @@ export const collectEngineMetrics = (fixtures: RhymeFixture[], rows: EvaluationR
   const coveredUnique = [...uniqueWords.values()].filter(Boolean).length
   const totalOccurrences = wordOccurrences.length
   const dictionaryWordTotal = engine === 'suggestion' ? uniqueWords.size : null
+  const highlightingCoverage = engine === 'highlight'
+    ? summarizePronunciationCoverage(fixtures, rows).eligibleScorablePairs
+    : null
 
   const totalFixtureStatuses = {
     total: fixtures.length,
@@ -418,14 +537,29 @@ export const collectEngineMetrics = (fixtures: RhymeFixture[], rows: EvaluationR
         : 'Measures decoration family formation with internal rhymes and stopwords enabled; user settings and browser overlay geometry are not measured.',
     },
     dictionaryCoverage: {
-      uniqueNormalizedWords: dictionaryWordTotal,
-      uniqueWordsFound: engine === 'suggestion' ? coveredUnique : null,
-      uniqueWordCoverage: engine === 'suggestion' ? ratio(coveredUnique, uniqueWords.size) : null,
+      uniqueNormalizedWords: dictionaryWordTotal ?? highlightingCoverage?.uniqueNormalizedWords ?? null,
+      uniqueWordsEvaluated: engine === 'suggestion'
+        ? uniqueWords.size
+        : highlightingCoverage?.dictionaryWordList.evaluatedUniqueWords ?? null,
+      uniqueWordsFound: engine === 'suggestion'
+        ? coveredUnique
+        : highlightingCoverage?.dictionaryWordList.foundUniqueWords ?? null,
+      uniqueWordCoverage: engine === 'suggestion'
+        ? ratio(coveredUnique, uniqueWords.size)
+        : highlightingCoverage?.dictionaryWordList.uniqueWordCoverage ?? null,
       wordOccurrences: totalOccurrences,
-      wordOccurrencesFound: engine === 'suggestion' ? coveredOccurrences : null,
-      wordOccurrenceCoverage: engine === 'suggestion' ? ratio(coveredOccurrences, totalOccurrences) : null,
+      wordOccurrencesEvaluated: engine === 'suggestion'
+        ? totalOccurrences
+        : highlightingCoverage?.dictionaryWordList.evaluatedWordOccurrences ?? null,
+      wordOccurrencesFound: engine === 'suggestion'
+        ? coveredOccurrences
+        : highlightingCoverage?.dictionaryWordList.foundWordOccurrences ?? null,
+      wordOccurrenceCoverage: engine === 'suggestion'
+        ? ratio(coveredOccurrences, totalOccurrences)
+        : highlightingCoverage?.dictionaryWordList.wordOccurrenceCoverage ?? null,
+      usablePronunciation: highlightingCoverage?.usablePronunciation ?? null,
       note: engine === 'highlight'
-        ? 'Highlighting has no complete word dictionary; source coverage is reported instead.'
+        ? 'Dictionary presence refers to a generated lexeme with validated pronunciation data; usable pronunciation may also come from an explicit override. Unavailable dictionary state is excluded from coverage denominators.'
         : 'Found means the normalized token is present in the generated rhyme DB word list, not that it has usable pronunciation indexes.',
     },
     pronunciationSources: engine === 'highlight' ? {
@@ -474,7 +608,7 @@ export const buildEvaluationReport = (
   ).length
 
   return {
-    reportVersion: '2.0.0',
+    reportVersion: '2.1.0',
     corpusVersion: corpus.corpusVersion,
     generatedAt: new Date().toISOString(),
     commitSha,
@@ -486,6 +620,7 @@ export const buildEvaluationReport = (
       exactTier: 'Reported separately from binary detection; approximate/near/slant does not count as an exact perfect match.',
       suggestionNormalization: 'Uses production normalizeToken before local dictionary lookup, matching queryRhymes.ts.',
       highlightNormalization: 'Uses production getPronunciation and its own normalization path, which differs from suggestion normalization.',
+      pronunciationProvenance: 'Per-word resolver evidence retains every valid ARPAbet variant and source. Coverage separates dictionary word-list presence, usable pronunciation variants, and compatibility classification.',
       display: 'Local query membership uses a Number.MAX_SAFE_INTEGER result limit but remains subject to production candidate-generation guardrails. UI truncation, provider merge, rendering, and overlay geometry are not measured.',
     },
     corpusCounts: {
@@ -499,6 +634,7 @@ export const buildEvaluationReport = (
       ).length,
     },
     engines: { highlighting: highlight, suggestionClassifier: suggestion },
+    pronunciationCoverage: summarizePronunciationCoverage(corpus.fixtures, reportFixtures),
     agreement: {
       evaluatedPairs: agreementRows.length,
       binaryMatches: agreementCount,
