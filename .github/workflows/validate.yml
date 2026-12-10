@@ -58,6 +58,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Generate rhyme database assets for tests
+        run: npm run build:rhyme-db
+
       - name: Unit tests
         run: npm test -- --runInBand --silent
 
