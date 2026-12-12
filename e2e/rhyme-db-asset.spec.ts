@@ -102,6 +102,74 @@ test('serves the generated v2 rhyme database with matching manifest metadata', a
   )
 })
 
+test('keeps worker-backed syllable analysis available during pronunciation recovery', async ({ page }) => {
+  let pronunciationRequests = 0
+  await page.addInitScript(() => {
+    type AnalysisSample = {
+      docId: string
+      seq: number
+      lineTotals: Record<string, number>
+      syllables: number[]
+    }
+    const samples: AnalysisSample[] = []
+    Object.defineProperty(window, '__analysisWorkerSamples', { value: samples })
+    const NativeWorker = window.Worker
+    window.Worker = new Proxy(NativeWorker, {
+      construct(target, args, newTarget) {
+        const worker = Reflect.construct(target, args, newTarget)
+        worker.addEventListener('message', (event: MessageEvent<{
+          docId?: string
+          seq?: number
+          lineTotals?: Record<string, number>
+          wordSyllables?: Record<string, Array<{ syllables: number }>>
+        }>) => {
+          const response = event.data
+          if (!response?.lineTotals || !response.wordSyllables) return
+          samples.push({
+            docId: response.docId ?? '',
+            seq: response.seq ?? -1,
+            lineTotals: response.lineTotals,
+            syllables: Object.values(response.wordSyllables).flat().map(({ syllables }) => syllables),
+          })
+        })
+        return worker
+      },
+    })
+  })
+  await page.route('**/rhyme-db/pronunciations.v2.txt?v=2', async (route) => {
+    pronunciationRequests += 1
+    if (pronunciationRequests <= 3) {
+      await route.fulfill({ status: 503, contentType: 'text/plain', body: 'temporary failure' })
+      return
+    }
+    await route.continue()
+  })
+
+  const editor = await openTestEditor(page)
+  await expect.poll(() => pronunciationRequests).toBeGreaterThan(0)
+  await editor.click()
+  await editor.type('colonel')
+
+  const samples = () => page.evaluate(() => (
+    window as Window & { __analysisWorkerSamples: Array<{
+      docId: string
+      seq: number
+      lineTotals: Record<string, number>
+      syllables: number[]
+    }> }
+  ).__analysisWorkerSamples)
+
+  await expect.poll(async () => (await samples()).some((sample) =>
+    Object.values(sample.lineTotals).includes(3) && sample.syllables.includes(3),
+  )).toBe(true)
+  await expect.poll(async () => (await samples()).some((sample) =>
+    Object.values(sample.lineTotals).includes(2) && sample.syllables.includes(2),
+  ), { timeout: 10_000 }).toBe(true)
+  expect(pronunciationRequests).toBeGreaterThanOrEqual(4)
+  await expect.poll(() => page.locator('.rl-editor .line').first().getAttribute('data-line-total-display'))
+    .toBe('2')
+})
+
 test('recovers pronunciation loading without interrupting editing or dictionary-backed highlights', async ({ page }) => {
   let pronunciationRequests = 0
   const pageErrors: string[] = []

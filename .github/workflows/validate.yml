@@ -59,7 +59,7 @@ jobs:
         run: npm run lint
 
       - name: Generate rhyme database assets for tests
-        run: npm run build:rhyme-db
+        run: npm run prepare:rhyme-db
 
       - name: Unit tests
         run: npm test -- --runInBand --silent
@@ -73,7 +73,7 @@ jobs:
           ACCOUNT_DELETION_TEST_DATABASE_URL: ${{ env.DATABASE_URL }}
 
       - name: Production build
-        run: npm run build
+        run: npm run build:app
 
       - name: Browser tests
         run: npm run test:e2e

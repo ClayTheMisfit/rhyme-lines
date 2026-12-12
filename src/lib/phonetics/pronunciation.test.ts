@@ -256,6 +256,24 @@ describe('getPronunciation', () => {
     expect(baseFirst.rhymeKey).toBe(possessiveAfterBase.rhymeKey)
   })
 
+  it('keys cache entries by normalized token when lookup candidate sets differ', () => {
+    const possessive = "a's"
+    expect(getLookupCandidates('a')).toEqual(['a'])
+    expect(getLookupCandidates(possessive)).toEqual(['a', possessive, 'as'])
+    expect(resolvePronunciation(possessive)).toMatchObject({
+      status: 'known',
+      matchedLexeme: possessive,
+    })
+
+    clearPronunciationCache()
+    expect(getPronunciationData('a').source).toBe('heuristic')
+    expect(getPronunciationData(possessive).source).toBe('cmu')
+
+    clearPronunciationCache()
+    expect(getPronunciationData(possessive).source).toBe('cmu')
+    expect(getPronunciationData('a').source).toBe('heuristic')
+  })
+
   it("treats y’all like yall with one syllable", () => {
     const curly = getPronunciation('y’all')
     const plain = getPronunciation('yall')

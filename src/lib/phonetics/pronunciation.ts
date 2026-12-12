@@ -358,11 +358,12 @@ const toLegacyPronunciation = (
  * adapter uses the first override or dictionary variant deterministically.
  */
 export function getPronunciationData(token: string): PronunciationData {
+  const cacheKey = basicNormalize(token)
   const primaryCandidate = getPrimaryLookupCandidate(token)
   if (!primaryCandidate) return INVALID_PRONUNCIATION_DATA
 
   ensureCacheRevision()
-  const cached = cache.get(primaryCandidate)
+  const cached = cache.get(cacheKey)
   if (cached) return cached
 
   const resolution = resolvePronunciation(token)
@@ -382,7 +383,7 @@ export function getPronunciationData(token: string): PronunciationData {
     })
   }
 
-  cache.set(primaryCandidate, value)
+  cache.set(cacheKey, value)
   return value
 }
 
