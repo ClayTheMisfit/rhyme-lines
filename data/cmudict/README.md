@@ -1,13 +1,10 @@
-# CMUdict Source
+# CMUdict source and licensing
 
-Place the CMUdict-style pronunciation dictionary at:
+`cmudict.dict` is the vendored CMUdict pronunciation source used to generate
+the local rhyme database and versioned pronunciation asset.
 
-```
-/workspace/rhyme-lines/data/cmudict/cmudict.dict
-```
+The CMUdict license and attribution are preserved in [`LICENSE`](./LICENSE).
+The deployed static pronunciation asset also includes the same notice at
+`/rhyme-db/cmudict-license.txt`.
 
-This repository does not download or vendor the dictionary automatically. Provide the file locally before running:
-
-```
-npm run build:rhyme-db
-```
+Run `npm run build:rhyme-db` to regenerate the assets from this source.

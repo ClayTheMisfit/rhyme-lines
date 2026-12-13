@@ -20,6 +20,10 @@ import {
   createBenchmarkDocument,
 } from '../scripts/rhyme-audit/benchmark'
 import { getPronunciation } from '@/lib/phonetics/pronunciation'
+import {
+  installPronunciationData,
+  PRONUNCIATION_DATA_FILENAME,
+} from '@/lib/phonetics/pronunciationData'
 
 const corpusPath = path.join(process.cwd(), 'scripts/rhyme-audit-corpus.json')
 const rawCorpus: unknown = JSON.parse(fs.readFileSync(corpusPath, 'utf8'))
@@ -193,6 +197,52 @@ describe('rhyme audit corpus and evaluator', () => {
       f1: 0,
       accuracy: 0,
       denominator: 0,
+    })
+  })
+
+  it('reports real dictionary variants and separates pronunciation coverage from classification', () => {
+    const pronunciationPath = path.join(
+      process.cwd(),
+      'public',
+      'rhyme-db',
+      PRONUNCIATION_DATA_FILENAME,
+    )
+    installPronunciationData(Uint8Array.from(fs.readFileSync(pronunciationPath)))
+    const report = buildEvaluationReport({
+      corpusVersion: 'test',
+      policy: 'test',
+      fixtures: [{
+        id: 'through-blue',
+        category: 'integration',
+        left: 'through',
+        right: 'blue',
+        expectedRelationship: 'perfect',
+        status: 'scorable',
+      }],
+    }, makeDb(), 'test-sha', 'test-node')
+
+    expect(report.reportVersion).toBe('2.1.0')
+    expect(report.fixtures[0]?.highlight.pronunciations.map(({ matchedLexeme, variants }) => ({
+      matchedLexeme,
+      phones: variants[0]?.phones,
+      source: variants[0]?.source,
+    }))).toEqual([
+      { matchedLexeme: 'through', phones: ['TH', 'R', 'UW1'], source: 'cmudict' },
+      { matchedLexeme: 'blue', phones: ['B', 'L', 'UW1'], source: 'cmudict' },
+    ])
+    expect(report.pronunciationCoverage.eligibleScorablePairs).toMatchObject({
+      normalizedWordOccurrences: 2,
+      uniqueNormalizedWords: 2,
+      dictionaryWordList: {
+        evaluatedWordOccurrences: 2,
+        foundWordOccurrences: 2,
+        evaluatedUniqueWords: 2,
+        foundUniqueWords: 2,
+      },
+      usablePronunciation: {
+        wordOccurrences: 2,
+        uniqueWords: 2,
+      },
     })
   })
 

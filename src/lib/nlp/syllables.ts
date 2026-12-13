@@ -1,6 +1,7 @@
 import { isCommonEnglishWord } from '@/lib/rhyme-db/commonEnglish'
 import { countYearSyllables, parseYearToken } from '@/lib/nlp/yearSyllables'
-import { getPronunciation, normalizeApostrophes } from '@/lib/phonetics/pronunciation'
+import { getPronunciationData, normalizeApostrophes } from '@/lib/phonetics/pronunciation'
+import { getPronunciationDictionaryRevision } from '@/lib/phonetics/pronunciationData'
 
 const SYLLABLE_OVERRIDES: Record<string, number> = {
   the: 1, a: 1, i: 1, you: 1, are: 1, fire: 1, hour: 1, choir: 1,
@@ -13,6 +14,7 @@ const SYLLABLE_OVERRIDES: Record<string, number> = {
 const COMPOUND_SUFFIXES = ['out', 'up', 'in', 'on', 'off', 'over'] as const
 const FUSED_COMPOUND_ALLOWLIST = new Set(['vibeout', 'fadeout', 'blackout', 'burnout', 'chillout', 'freakout', 'lockout'])
 const syllableCache = new Map<string, number>()
+let syllableCacheRevision = getPronunciationDictionaryRevision()
 
 export type SyllableContext = {
   previousWord?: string
@@ -20,6 +22,12 @@ export type SyllableContext = {
 }
 
 export function countSyllables(wordRaw: string, context?: SyllableContext): number {
+  const revision = getPronunciationDictionaryRevision()
+  if (revision !== syllableCacheRevision) {
+    syllableCache.clear()
+    syllableCacheRevision = revision
+  }
+
   const normalizedInput = wordRaw.toLowerCase().trim()
   if (!normalizedInput) return 0
 
@@ -48,7 +56,7 @@ function countSingleTokenSyllables(token: string): number {
 
   if (word in SYLLABLE_OVERRIDES) return SYLLABLE_OVERRIDES[word]
 
-  const pronunciation = getPronunciation(word)
+  const pronunciation = getPronunciationData(word)
   if (pronunciation.normalized && pronunciation.source !== 'heuristic' && pronunciation.syllables > 0) {
     return pronunciation.syllables
   }

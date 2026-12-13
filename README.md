@@ -229,12 +229,14 @@ There is no `.env.example` file in the repository at this time.
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Builds the rhyme DB, then starts the Next.js dev server with Turbopack. |
-| `npm run build` | Builds the rhyme DB, then creates a production Next.js build. |
-| `npm run build:rhyme-db` | Generates static rhyme DB JSON assets from `data/cmudict/cmudict.dict`. |
-| `npm run vercel-build` | Builds the rhyme DB, validates it, then runs `next build`. |
+| `npm run build` | Builds and validates rhyme/pronunciation assets, then creates a production Next.js build. |
+| `npm run build:rhyme-db` | Generates static rhyme DB JSON and pronunciation text assets from `data/cmudict/cmudict.dict`. |
+| `npm run prepare:rhyme-db` | Generates and validates the rhyme/pronunciation assets and their published license notice. |
+| `npm run build:app` | Runs `next build` using already-prepared assets. |
+| `npm run vercel-build` | Prepares and validates assets, then runs the production Next.js build. |
 | `npm run start` | Starts the production Next.js server after a build. |
 | `npm run lint` | Runs ESLint. |
-| `npm test` | Runs the Jest test suite. |
+| `npm test` | Ensures generated rhyme/pronunciation assets exist and pass integrity/license checks, then runs Jest. |
 | `npm run test:watch` | Runs Jest in watch mode. |
 | `npm run test:e2e` | Runs Playwright E2E tests. |
 | `npm run test:e2e:ui` | Opens Playwright UI mode. |
@@ -246,16 +248,15 @@ There is no `.env.example` file in the repository at this time.
 - **Playwright** covers Chromium E2E flows such as autosave status, editor caret behavior, editor layout width, paste behavior, typing regressions, line totals, rhyme panel behavior, and settings storage.
 - **ESLint** uses `next/core-web-vitals` and `next/typescript` flat config.
 
+`npm run validate` is safe in a clean checkout: the Jest lifecycle hook generates the ignored rhyme/pronunciation payloads when absent and validates them before tests run. If a valid asset set already exists (such as after CI's explicit preparation step), it validates without regenerating. The production build reuses those assets; deployment builds continue to prepare and validate them through `npm run vercel-build`.
+
 Typical validation sequence:
 
 ```bash
-npm run lint
-npm test
-npm run build
-npm run test:e2e
+npm run validate
 ```
 
-There is no `typecheck` script in `package.json`; `next build` performs the project’s production TypeScript/Next validation.
+`npm run typecheck` is also available for standalone TypeScript validation.
 
 ## Project Structure
 
@@ -348,4 +349,4 @@ The project is compatible with Vercel-style builds through `npm run vercel-build
 
 ## License
 
-No license file or package-level license field is currently specified. Until a license is added, redistribution and reuse terms are undefined.
+The application has no repository-wide license or package-level license field, so its reuse terms remain unspecified. The vendored CMUdict source and generated pronunciation data have separate upstream terms; see [`data/cmudict/LICENSE`](./data/cmudict/LICENSE). This notice does not license the rest of the application.

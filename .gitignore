@@ -20,6 +20,7 @@
 /out/
 public/rhyme-db/rhyme-db.v2.json
 public/rhyme-db/rhyme-db.v2.json.gz
+public/rhyme-db/pronunciations.v2.txt
 
 # production
 /build

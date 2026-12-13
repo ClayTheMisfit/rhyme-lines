@@ -102,6 +102,24 @@ describe('useAnalysisWorker request freshness', () => {
     expect(result.current.analysisMode).toBe('worker')
   })
 
+  it('accepts a same-sequence worker recomputation after pronunciation data recovers', () => {
+    const { result } = renderHook(() => useAnalysisWorker('project-a'))
+
+    act(() => {
+      result.current.scheduleAnalysis(line('a', 'colonel'))
+      jest.advanceTimersByTime(250)
+    })
+    const request = worker.posted[0]
+
+    act(() => worker.respond(request, 3))
+    expect(result.current.analysis?.lineTotals.a).toBe(3)
+
+    act(() => worker.respond(request, 2))
+    expect(result.current.analysis?.lineTotals.a).toBe(2)
+    expect(result.current.analysisMode).toBe('worker')
+    expect(worker.terminate).not.toHaveBeenCalled()
+  })
+
   it('ignores an old error after a newer worker result succeeds', () => {
     const { result } = renderHook(() => useAnalysisWorker('project-a'))
 
